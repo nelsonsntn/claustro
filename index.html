@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efece4">
+<meta name="color-scheme" content="light dark">
+<title>Claustro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Claustro">
+<style>
+:root{
+  --papel:#efece4; --cartao:#faf8f3; --tinta:#2b2a26; --suave:#6a6558; --linha:#d6d1c4;
+  --acento:#6b6658; --acento-texto:#ffffff; --poco:#e4e0d4;
+  --e-porta:#8a8170; --e-lb:#6b6658; --e-tv:#8a6d4f; --ok:#4f6b55;
+  --raio:14px;
+  --f-bg:var(--papel); --f-paper:var(--cartao); --f-ink:var(--tinta); --f-muted:var(--suave); --f-line:var(--linha);
+  --f-acento:var(--acento); --f-acento-texto:var(--acento-texto); --f-sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  color-scheme: light dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#171716; --cartao:#22211f; --tinta:#ecebe6; --suave:#aaa598; --linha:#37352f;
+    --acento:#b8b09f; --acento-texto:#171716; --poco:#2a2925; --e-porta:#b3aa98; --e-lb:#b8b09f; --e-tv:#c4a27e; --ok:#8fb397;
+    --f-sombra:none;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#171716; --cartao:#22211f; --tinta:#ecebe6; --suave:#aaa598; --linha:#37352f;
+  --acento:#b8b09f; --acento-texto:#171716; --poco:#2a2925; --e-porta:#b3aa98; --e-lb:#b8b09f; --e-tv:#c4a27e; --ok:#8fb397;
+  --f-sombra:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+body.grande{font-size:20px}
+.pagina{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+h1.tit{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin:4px 0 10px}
+h2.sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;margin:22px 0 8px}
+.discreto{color:var(--suave)} .peq{font-size:.86em}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;margin:0 0 12px}
+.etq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);font-weight:600;margin-bottom:4px}
+.bt{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 18px;margin:4px 6px 4px 0;background:var(--acento);color:var(--acento-texto);cursor:pointer;-webkit-text-fill-color:currentColor}
+.bt.sec{background:transparent;color:var(--tinta);border:1px solid var(--linha)}
+.bt.grande{width:100%;padding:15px;font-size:1.08em;margin:6px 0}
+.bt.mini{padding:6px 12px;font-size:.9em;margin:0}
+.lnk{font:inherit;background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--linha);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:.92em;background:var(--cartao);color:var(--tinta);font-family:inherit}
+.chip.on{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+label.marca{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;cursor:pointer}
+label.marca input{width:22px;height:22px;flex:none;margin-top:2px}
+textarea,input[type=text],input[type=search],select{width:100%;font:inherit;color:var(--tinta);background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+.arc{background-color:var(--papel)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26'%3E%3Cpath d='M2 26V11a9 9 0 0 1 18 0v15' fill='none' stroke='%23948e7e' stroke-opacity='.45' stroke-width='1.2'/%3E%3C/svg%3E")!important;background-size:22px 26px!important}
+.erro{color:#a3412d;font-size:.9em;margin:4px 0}
+
+/* Pátio */
+.poco{border:1px solid var(--linha);background:var(--poco);border-radius:var(--raio);padding:12px 14px;margin:0 0 14px}
+.poco .linha{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--linha)}
+.poco .etq+.linha{border-top:0}
+.poco .linha small{display:block;color:var(--suave)}
+.poco .acoes{display:flex;gap:6px;align-items:center;flex:none}
+.hoje-grade{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:start}
+.durs{display:flex;gap:6px;margin:8px 0}
+.durs .chip{flex:1;text-align:center;padding:8px 4px}
+.mat{margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.contador{font-size:13px;color:var(--suave);text-align:right;margin-top:16px}
+.travei{display:inline-flex;gap:8px;align-items:center;border:1px dashed var(--suave);border-radius:999px;padding:7px 14px;background:none;color:var(--tinta);font:inherit;cursor:pointer;margin:0 8px 8px 0}
+.travei svg{width:18px;height:18px}
+.assunto-chip{display:inline-block;border:1px solid var(--linha);border-radius:999px;padding:2px 10px;font-size:.86em;background:var(--papel);color:var(--tinta);cursor:pointer;font-family:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Galerias */
+.mapa{display:block;width:100%;max-width:380px;margin:0 auto 10px;height:auto}
+.mapa text{font-family:Fraunces,Georgia,serif;font-weight:600;fill:var(--tinta);font-size:15px}
+.mapa text.pq{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:11px;fill:var(--suave)}
+.mapa .gal{cursor:pointer}
+.mapa .acesa rect{fill:var(--cartao);stroke:var(--acento);stroke-width:2}
+.mapa .apagada rect{fill:none;stroke:var(--suave);stroke-dasharray:4 4;stroke-width:1.2}
+.mapa .apagada text{fill:var(--suave)}
+.mapa .jardim{fill:none;stroke:var(--suave);stroke-width:1.2}
+.mapa .agua{fill:var(--poco);stroke:var(--acento);stroke-width:1.5}
+.escada{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:12px;margin:0 0 12px}
+.escada h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 8px;font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.escada h3 small{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:13px;color:var(--suave)}
+.grade{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:5px;align-items:stretch}
+.grade .cab{font-size:11px;color:var(--suave);font-weight:600;text-align:center;align-self:end;line-height:1.15}
+.grade .deg{font-size:13px;font-weight:600;align-self:center;line-height:1.15}
+.grade .deg small{display:block;font-weight:400;color:var(--suave);font-size:11px}
+.cel{font:inherit;font-size:11.5px;line-height:1.2;min-height:58px;border-radius:9px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);padding:5px 4px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;-webkit-text-fill-color:currentColor;overflow:hidden}
+.cel.feita{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.cel.prova{border-width:2px;border-style:dotted}
+.cel.prova.feita{border-style:solid}
+.cel.andando{border-style:solid;border-color:var(--acento)}
+.cel.fechada{color:var(--suave);border-style:dashed}
+.preparo{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px dashed var(--linha);border-radius:var(--raio);margin:0 0 8px;color:var(--suave)}
+.preparo b{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--tinta);opacity:.7}
+
+/* Caderno */
+.entrada{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:10px 14px;margin:0 0 8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:var(--tinta);display:block;-webkit-text-fill-color:currentColor}
+.entrada .meta{font-size:12px;color:var(--suave);letter-spacing:.03em}
+.entrada p{margin:4px 0 0}
+.entrada .voce{color:var(--suave);font-style:italic}
+.tipo{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--acento);margin-right:6px}
+
+/* Estante */
+.texto{cursor:pointer}
+.texto .orig{display:none;margin-top:8px;font-style:italic;color:var(--suave)}
+.texto.ver .orig{display:block}
+.epigrafe{font-family:Fraunces,Georgia,serif;font-size:1.1em;margin:0 0 14px;padding:4px 0 4px 14px;border-left:3px solid var(--acento)}
+
+/* Carta em tela cheia */
+#flow{position:fixed;inset:0;background:var(--papel);z-index:30;display:none;overflow:auto}
+#flow.on{display:block}
+#flow .pagina{min-height:100%;display:flex;flex-direction:column}
+.fl-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fl-pos{font-size:13px;color:var(--suave)}
+.fl-corpo{flex:1}
+.fl-pe{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:20px;position:sticky;bottom:0;background:var(--papel);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.passo{font-size:1.32em;line-height:1.4;margin:10px 0 16px}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:600}
+.run{background:#1b1a18;color:#ecebe6;border-radius:18px;padding:22px 16px;text-align:center;margin:8px 0}
+.run.cela{min-height:46vh;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.run.escrever{background:#2f2d28}
+.run.conferir{background:#3a3a33}
+.run-rot{font-size:1.15em;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.run-num{font-size:min(24vw,112px);font-weight:600;line-height:1;margin:10px 0;font-variant-numeric:tabular-nums;transition:opacity 1.2s}
+.run-num.some{opacity:.07}
+.run-sub{color:#aaa598;font-size:14px}
+.run .bt{background:#ecebe6;color:#1b1a18}
+.run .bt.sec{background:transparent;color:#ecebe6;border-color:#55524a}
+.fonte{border-left:3px solid var(--acento);padding:8px 12px;background:var(--cartao);border-radius:0 12px 12px 0;margin:14px 0;cursor:pointer}
+.fonte .orig{display:none;margin-top:6px;font-style:italic;color:var(--suave)}
+.fonte.ver .orig{display:block}
+@media (max-width:420px){ .grade{grid-template-columns:52px repeat(4,minmax(0,1fr));gap:4px} .cel{font-size:10.5px;min-height:54px} .hoje-grade{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px} }
+
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
+/*NOTICIAS-CSS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS (comum aos cinco apps). Arquivo-mestre: familia/noticias.css,
+   copiado por familia/aplicar.py entre as marcas NOTICIAS-CSS.
+   Usa as variáveis --f-bg --f-paper --f-ink --f-muted --f-line --f-acento.
+   ===================================================================== */
+.f-noti-tem .f-noti-ponto{overflow:visible}
+.f-noti-tem .f-noti-ponto:not(.f-cfg):not(.cfg-btn){position:relative}
+.f-noti-tem .f-noti-ponto::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--f-noti,#c8432b);box-shadow:0 0 0 2px var(--f-paper);pointer-events:none}
+.fni-ponto{display:none;width:10px;height:10px;border-radius:50%;background:var(--f-noti,#c8432b);vertical-align:middle;margin:0 6px;flex:none}
+.f-noti-tem .fni-ponto{display:inline-block}
+
+#f-noti-aviso{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;align-items:stretch;width:min(440px,calc(100% - 24px));background:var(--f-paper);color:var(--f-ink);border:1px solid var(--f-line);border-left:5px solid var(--f-acento);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-family:var(--f-sans,system-ui,sans-serif);animation:fnaEntra .35s ease-out}
+#f-noti-aviso button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+#f-noti-aviso .fna-ver{flex:1;text-align:left;padding:10px 12px;min-width:0}
+#f-noti-aviso .fna-ver b{display:block;font-weight:600}
+#f-noti-aviso .fna-ver small{display:block;color:var(--f-muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#f-noti-aviso .fna-x{padding:0 14px;font-size:22px;color:var(--f-muted)}
+@keyframes fnaEntra{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#f-noti-aviso{animation:none}}
+
+dialog.f-noti{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans,system-ui,sans-serif)}
+dialog.f-noti[open]{display:flex;flex-direction:column}
+dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
+.fn-head{padding:20px 22px 12px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.fn-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--f-acento);border-radius:18px 18px 0 0}
+.fn-kicker{color:var(--f-acento);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.fn-head h2{font-family:var(--f-serif,Georgia,serif);font-weight:600;margin:4px 0 2px;font-size:26px;line-height:1.15;color:var(--f-ink)}
+.fn-head p{margin:0;color:var(--f-muted);font-size:14px}
+.fn-body{padding:6px 22px 6px;overflow:auto;flex:1 1 auto}
+.fn-item{padding:14px 0;border-bottom:1px solid var(--f-line)}
+.fn-item:last-child{border-bottom:0}
+.fn-data{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--f-muted);font-weight:600}
+.fn-novo{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--f-noti,#c8432b);color:#fff;font-size:11px;letter-spacing:.04em;vertical-align:1px}
+.fn-item h3{font-family:var(--f-serif,Georgia,serif);font-weight:600;font-size:19px;line-height:1.2;margin:4px 0 6px;color:var(--f-ink)}
+.fn-item ul{margin:0;padding-left:20px}
+.fn-item li{margin:0 0 5px;line-height:1.4}
+.fn-foot{display:flex;justify-content:flex-end;padding:12px 22px 18px;flex:none;border-top:1px solid var(--f-line)}
+.fn-foot button{font:inherit;font-weight:600;padding:9px 20px;border-radius:999px;border:1px solid var(--f-line);background:var(--f-bg);color:var(--f-ink);cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+/*NOTICIAS-CSS-FIM*/
+</style>
+</head>
+<body>
+<div class="pagina"><div id="topo"></div><main id="main"></main></div>
+<div id="flow" role="dialog" aria-modal="true" aria-label="Carta"><div class="pagina" id="flowIn"></div></div>
+<script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
+/*NOTICIAS-JS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS: as novidades de cada atualização (comum aos cinco apps).
+   Arquivo-mestre: Projetos Claude/familia/noticias.js, copiado para cada
+   app por familia/aplicar.py entre as marcas NOTICIAS-JS.
+   Uso no app:
+     const NOTICIAS = [{id:"2026-12-01", titulo:"…", itens:["…","…"]}, …]  (mais recente primeiro;
+       id = data AAAA-MM-DD, com sufixo -b, -c se houver duas no mesmo dia)
+     fNotiIniciar({lista:NOTICIAS, chave:"app-noticias", app:"Nome", artigo:"na", jaUsava:true/false});
+   O botão ⚙ e o item "Notícias" dos ajustes levam a classe "f-noti-ponto"
+   (ganham um ponto no canto quando há novidade; <span class="fni-ponto"></span> é um ponto em linha) e chamam fNoticias(). Um elemento com a
+   classe "fni-sub" recebe o resumo ("1 novidade · 1 de dezembro de 2026").
+   ===================================================================== */
+let F_NOTI = null;
+const fNotiEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fNotiData = id => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(id||""); if(!m) return id||"";
+  return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"}); };
+
+function fNotiIniciar(o){
+  F_NOTI = o;
+  let visto = null;
+  try{ visto = localStorage.getItem(o.chave); }catch(e){}
+  if(visto == null){
+    /* primeira vez com Notícias: quem já usava o app vê a última novidade; quem chegou agora não vê nada marcado */
+    const ref = o.lista[o.jaUsava ? 1 : 0];
+    visto = ref ? ref.id : "";
+    fNotiGuardar(visto);
+  }
+  F_NOTI.visto = visto;
+  fNotiMarca();
+  if(fNotiNovas() > 0) setTimeout(fNotiAviso, 900);
+}
+function fNotiGuardar(id){ if(F_NOTI) F_NOTI.visto = id; try{ localStorage.setItem(F_NOTI.chave, id); }catch(e){} }
+function fNotiNovas(){
+  if(!F_NOTI) return 0;
+  const i = F_NOTI.lista.findIndex(n => n.id === F_NOTI.visto);
+  return i < 0 ? F_NOTI.lista.length : i;
+}
+function fNotiMarca(){
+  document.documentElement.classList.toggle("f-noti-tem", fNotiNovas() > 0);
+  document.querySelectorAll(".fni-sub").forEach(e => e.textContent = fNotiResumo());
+}
+function fNotiVisto(){
+  if(F_NOTI && F_NOTI.lista[0]) fNotiGuardar(F_NOTI.lista[0].id);
+  fNotiMarca();
+  const a = document.getElementById("f-noti-aviso"); if(a) a.remove();
+}
+/* texto curto para o item dos ajustes */
+function fNotiResumo(){
+  if(!F_NOTI || !F_NOTI.lista[0]) return "";
+  const n = fNotiNovas();
+  return (n ? (n === 1 ? "1 novidade · " : n + " novidades · ") : "Última: ") + fNotiData(F_NOTI.lista[0].id);
+}
+
+/* aviso discreto no pé da tela, uma vez, depois de uma atualização */
+function fNotiAviso(){
+  if(document.getElementById("f-noti-aviso") || fNotiNovas() === 0) return;
+  const d = document.createElement("div");
+  d.id = "f-noti-aviso"; d.setAttribute("role", "status");
+  d.innerHTML = `<button type="button" class="fna-ver"><b>Novidades ${fNotiEsc(F_NOTI.artigo||"no")} ${fNotiEsc(F_NOTI.app||"app")}</b><small>${fNotiEsc(F_NOTI.lista[0].titulo)} ›</small></button>
+    <button type="button" class="fna-x" aria-label="Dispensar">×</button>`;
+  d.querySelector(".fna-ver").onclick = fNoticias;
+  d.querySelector(".fna-x").onclick = fNotiVisto;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 15000);
+}
+
+/* a lista completa */
+function fNoticias(){
+  if(!F_NOTI) return;
+  const novas = fNotiNovas();
+  let d = document.getElementById("f-noti");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-noti"; d.className = "f-noti";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.setAttribute("aria-label", "Notícias");
+  d.innerHTML = `<div class="fn-head"><div class="fn-kicker">${fNotiEsc(F_NOTI.app||"")}</div><h2>Notícias</h2>
+      <p>O que mudou em cada atualização.</p></div>
+    <div class="fn-body">${F_NOTI.lista.map((n, i) => `<section class="fn-item${i < novas ? " nova" : ""}">
+        <div class="fn-data">${fNotiEsc(fNotiData(n.id))}${i < novas ? ' <span class="fn-novo">novo</span>' : ""}</div>
+        <h3>${fNotiEsc(n.titulo)}</h3>
+        ${n.itens && n.itens.length ? `<ul>${n.itens.map(t => `<li>${fNotiEsc(t)}</li>`).join("")}</ul>` : ""}
+      </section>`).join("")}</div>
+    <div class="fn-foot"><button type="button" onclick="document.getElementById('f-noti').close()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".fn-body").scrollTop = 0;
+  fNotiVisto();
+  if(typeof F_NOTI.depois === "function") F_NOTI.depois();
+}
+/*NOTICIAS-JS-FIM*/
+
+const NOTICIAS = [
+  {id:"2026-12-02", titulo:"O Claustro abre, com a galeria do Estudo", itens:[
+    "Primeira versão do Claustro, o app das artes liberais. A primeira galeria acesa é a do Estudo: aprender a estudar.",
+    "A Porta \"Primeiras lições\" tem sete cartas, uma para cada escada. Com cinco, as escadas abrem.",
+    "A escada Lembrar está inteira: 15 cartas e 5 provas, com voltas marcadas (1, 3 e 7 dias) e as caixas de cartões de papel.",
+    "O botão Travei ajuda quando o estudo empaca. O Caderno guarda os seus trechos e notas, só neste aparelho."]}
+];
+
+/*DADOS-INICIO*/
+const DADOS = {"galerias":[{"id":"estudo","nome":"Estudo","acesa":true,"frentes":[{"id":"A","nome":"Antiga"},{"id":"C","nome":"Ciência"},{"id":"P","nome":"Própria"}],"portaAbreCom":5,"escadas":[{"id":"LE","nome":"Ler","emPreparo":true},{"id":"AN","nome":"Anotar","emPreparo":true},{"id":"LB","nome":"Lembrar","degraus":[{"n":1,"cartas":{"A":"LB-1A","C":"LB-1C","P":"LB-1P"},"prova":"LB-1V"},{"n":2,"cartas":{"A":"LB-2A","C":"LB-2C","P":"LB-2P"},"prova":"LB-2V"},{"n":3,"cartas":{"A":"LB-3A","C":"LB-3C","P":"LB-3P"},"prova":"LB-3V"},{"n":4,"cartas":{"A":"LB-4A","C":"LB-4C","P":"LB-4P"},"prova":"LB-4V"},{"n":5,"cartas":{"A":"LB-5A","C":"LB-5C","P":"LB-5P"},"prova":"LB-5V"}]},{"id":"OR","nome":"Ordenar","emPreparo":true},{"id":"EX","nome":"Explicar","emPreparo":true}],"porta":["PL1","PL2","PL3","PL4","PL5","PL6","PL7"]},{"id":"trivium","nome":"Trivium","artes":["Gramática","Lógica","Retórica"],"acesa":false},{"id":"quadrivium","nome":"Quadrivium","artes":["Aritmética","Geometria","Música","Astronomia"],"acesa":false}],"degraus":["Ver","Repetir","Firmar","Variar","Inventar"],"cartas":[{"id":"PL1","nome":"Arrumar a cela","tipo":"porta","n":1,"material":"Uma mesa, uma cadeira, caderno, lápis, um copo d'água.","passosIntro":"","passos":["Escolha o lugar onde vai estudar. Mesa limpa: só o caderno, o lápis e o material de hoje.","Leve o celular para outro cômodo, ou deixe-o virado para baixo, no silencioso, longe do braço. (A cela toca no fim mesmo com a tela virada.)","Escreva no alto da página a data e \"Cela 1\".","Ligue a cela de 15 minutos e só fique sentado com o material aberto, lendo o que quiser dele. Quando a atenção fugir, faça um tracinho na margem e volte.","Na pausa, conte os tracinhos."],"olhar":"Quantas vezes a atenção fugiu? Para onde ela foi?","ponte":"escada Ordenar.","mecRef":"cela.","textoRef":"Sêneca, Cartas 56.5: \"de que serve o silêncio do bairro inteiro, se os sentimentos fazem barulho?\"","cadernoTxt":"o número de tracinhos e para onde a atenção foi. Sem nota: é só o ponto de partida.","cela":15,"texto":"seneca-56","caderno":"nota","notaRot":"Quantos tracinhos, e para onde a atenção foi"},{"id":"PL2","nome":"Escolher o assunto","tipo":"porta","n":2,"material":"Caderno, lápis.","passosIntro":"","passos":["Escreva o que você precisa ou quer estudar agora. Um só, para começar.","Numa frase: para quê? (passar numa prova, ler no original, ensinar um filho, entender um assunto que sempre evitou).","Ache um texto real desse assunto: um capítulo, uma apostila, uma lista, um artigo.","Divida o assunto em partes, de 3 a 7, do mais simples para o mais composto.","Registre o assunto no app."],"olhar":"Cada parte cabe numa sessão de 30 minutos? Se não, divida de novo.","ponte":"escada Ordenar.","mecRef":"assunto.","textoRef":"Descartes, Discurso do método II: dividir cada dificuldade em tantas parcelas quanto for preciso; ir do mais simples ao mais composto.","criaAssunto":true,"texto":"descartes-discurso-2","caderno":"nota","notaRot":"As partes do assunto"},{"id":"PL3","nome":"Três passadas","tipo":"porta","n":3,"ref":"Ler","material":"O texto do seu assunto.","passosIntro":"","passos":["Escolha um parágrafo difícil.","Letra: leia devagar e sublinhe as palavras que você não saberia explicar. Procure uma ou duas.","Sentido: sem olhar, diga numa frase o que o parágrafo diz.","Pensamento: releia e escreva o que ele quer dizer: por que está ali, o que vem antes e depois dele."],"olhar":"A frase do passo 3 e a do passo 4 ficaram diferentes?","ponte":"escada Ler.","textoRef":"Hugo, Didascálicon III.8: primeiro a letra, depois o sentido, depois o pensamento.","cadernoTxt":"as duas frases.","assunto":true,"texto":"hugo-3-8","caderno":"nota","notaRot":"As duas frases (sentido e pensamento)"},{"id":"PL4","nome":"Uma coisa só","tipo":"porta","n":4,"ref":"Anotar","material":"O texto do seu assunto, o Caderno.","passosIntro":"","passos":["Percorra o que estudou hoje.","Tire uma coisa só: uma frase, uma regra, um dado. Copie como está, com a fonte.","Embaixo, responda: e você? Uma linha sua sobre ela: concorda, duvida, onde já viu isso."],"olhar":"A sua linha diz alguma coisa que o trecho não diz?","ponte":"escada Anotar.","textoRef":"Sêneca, Cartas 2.4 (\"tire uma só para digerir naquele dia\") e 33.7 (\"Isto disse Zenão. E você?\").","cadernoTxt":"a primeira entrada do tipo trecho.","assunto":true,"trecho":true,"texto":"seneca-33","caderno":"trecho"},{"id":"PL5","nome":"Feche e escreva","tipo":"porta","n":5,"ref":"Lembrar","material":"O texto do seu assunto, papel, uma caneta de outra cor.","passosIntro":"","passos":["Leia uma página do seu assunto com atenção. Uma vez só.","Feche. Em 5 minutos, escreva tudo o que lembra, do jeito que vier.","Abra e confira. Com a outra cor, acrescente o que faltou.","Marque uma volta para amanhã."],"olhar":"O que faltou era detalhe ou era o principal?","ponte":"escada Lembrar.","mecRef":"recordar; voltas.","textoRef":"Quintiliano, Instituição oratória XI.2.43: \"quanta firmeza uma noite no meio dá à memória\".","cadernoTxt":"o que faltou.","assunto":true,"timers":{"2":300},"faltou":true,"voltas":[1],"exige":[1],"texto":"quintiliano-11-2-43","caderno":"faltou"},{"id":"PL6","nome":"Para onde foi o tempo","tipo":"porta","n":6,"ref":"Ordenar","material":"Caderno, lápis.","passosIntro":"","passos":["Lembre o dia de ontem, de hora em hora, e escreva o que fez em cada uma, sem julgar.","Circule as horas que foram \"tiradas\" (por outros), \"roubadas\" (por distração) e as que \"escaparam\" (sem você ver).","Escolha três celas para a próxima semana: dia, hora e duração (15, 30 ou 50 min).","Escreva as três numa folha que fique à vista."],"olhar":"As três celas cabem de verdade na sua semana?","ponte":"escada Ordenar; Oficina (organizar o dia).","textoRef":"Sêneca, Cartas 1.1: o tempo que lhe tiravam, lhe roubavam ou lhe escapava.","cadernoTxt":"as três celas.","texto":"seneca-1","caderno":"nota","notaRot":"As três celas da semana (dia, hora, duração)"},{"id":"PL7","nome":"Explicar para a cadeira","tipo":"porta","n":7,"ref":"Explicar","material":"O que estudou hoje; uma cadeira vazia na sua frente (ou uma xícara, uma planta).","passosIntro":"","passos":["Feche o material.","Explique em voz alta, para a cadeira, o que estudou. 2 minutos, sem parar.","Toda vez que travar, faça um risco no papel e continue.","Abra o material e veja o que estava em cada lugar em que você travou."],"olhar":"Onde você travou? Era uma palavra, um passo ou o porquê?","ponte":"escada Explicar.","mecRef":"cela de 2 min.","textoRef":"Sêneca, Cartas 7.8: \"as pessoas aprendem enquanto ensinam\".","cadernoTxt":"os lugares em que travou.","assunto":true,"timers":{"2":120},"texto":"seneca-7","caderno":"nota","notaRot":"Onde você travou"},{"id":"LB-1A","nome":"A ordem de Simônides","tipo":"carta","escada":"LB","degrau":1,"frente":"A","material":"Dez objetos pequenos e diferentes da casa, uma mesa, um pano.","passosIntro":"","passos":["Ponha os dez objetos na mesa, espalhados (ou peça a alguém que ponha).","Olhe por 1 minuto. Cubra com o pano. Escreva os que lembra.","Agora arrume os dez em fila, da esquerda para a direita, e diga cada um em voz alta, com o seu lugar (\"o primeiro é a chave...\").","Olhe por 1 minuto. Cubra. Escreva os que lembra, na ordem."],"tempo":"Média: no passo 4, recite também de trás para frente. Longa: troque por 15 objetos.","olhar":"Com a fila, você lembrou mais? Os que faltaram estavam em que lugar da fila?","ponte":"LB-4A (os lugares da casa).","mecRef":"recordar (1 min).","textoRef":"Cícero, Do orador II.353: \"a ordem é o que mais ilumina a memória\". A história de Simônides fica na Estante, sem os detalhes tristes.","timers":{"2":60,"4":60},"texto":"cicero-oratore-2-353","caderno":"nota","notaRot":"Quantos lembrou, espalhados e em fila"},{"id":"LB-1C","nome":"O que some em um dia","tipo":"carta","escada":"LB","degrau":1,"frente":"C","material":"Dez palavras, nomes ou dados novos do seu assunto (ou de um idioma que você não sabe), papel.","passosIntro":"","passos":["Estude os dez por 5 minutos, do jeito que costuma.","Feche e escreva os que lembra. Anote quantos.","Marque voltas para daqui a 1 hora (o app avisa na próxima vez que for aberto) e para amanhã. Em cada volta, só escreva sem olhar e anote quantos, sem estudar de novo."],"olhar":"Quanto sumiu entre agora e amanhã? Sumiu mais na primeira hora ou depois?","ponte":"LB-2C (os cartões, que existem para isso).","mecRef":"recordar; voltas.","textoRef":"paráfrase de Ebbinghaus (1885): o esquecimento é rápido logo depois de aprender e depois vai ficando lento. (Citar só depois da rodada 1b.)","cadernoTxt":"os três números, lado a lado.","assunto":true,"timers":{"1":300},"voltas":[0.04,1],"exige":[0.04,1],"caderno":"nota","notaRot":"Quantos lembrou agora"},{"id":"LB-1P","nome":"O que ficou da semana","tipo":"carta","escada":"LB","degrau":1,"frente":"P","material":"Papel, o material do seu assunto.","passosIntro":"","passos":["Sem abrir nada, escreva tudo o que você lembra do que estudou na semana passada (ou no último mês, se faz tempo).","Abra o material e confira.","Com a outra cor, marque o que faltou.","Escolha uma coisa que faltou e estude só ela, 5 minutos."],"olhar":"O que ficou tem alguma coisa em comum? (foi o que você usou? o que achou estranho? o que explicou para alguém?)","mecRef":"recordar.","cadernoTxt":"o que faltou.","assunto":true,"faltou":true,"caderno":"faltou"},{"id":"LB-1V","nome":"Fechar e escrever","tipo":"prova","escada":"LB","degrau":1,"frente":"V","material":"","passosIntro":"","passos":["Leia uma página do seu assunto, uma vez, com atenção.","Feche. Escreva tudo o que lembra (5 min). Abra, confira, marque com outra cor o que faltou.","No dia seguinte, sem reler antes, faça de novo o passo 2. Compare as duas folhas."],"olhar":"","conferir":["Entendi: sei dizer do que a página trata","Guardei: no segundo dia lembrei o principal","Sei dizer do meu jeito: escrevi com as minhas palavras, não decorado","Fechei o material antes de escrever, nas duas vezes"],"mecRef":"recordar; voltas (1 dia).","textoRef":"Hugo III.11: \"não se alegre demais por ter lido muito, mas por ter entendido muito; e não só entendido, mas conseguido guardar\".","assunto":true,"timers":{"2":300},"faltou":true,"andamento":{"voltas":[1]},"texto":"hugo-3-11","caderno":"faltou"},{"id":"LB-2A","nome":"Por partes, em murmúrio","tipo":"carta","escada":"LB","degrau":2,"frente":"A","material":"Um texto curto que valha a pena saber de cor: um poema, uma definição, uma fórmula com a explicação, uma fala de teatro, um trecho do Caderno. Papel e lápis.","passosIntro":"","passos":["Copie à mão o texto, com a sua letra. É dessa folha que você vai decorar.","Divida em partes, nem pequenas nem grandes demais (de 2 a 4 linhas).","Decore a primeira parte em voz baixa, quase um murmúrio, olhando a folha; depois sem olhar.","Junte a segunda. Repita as duas juntas. E assim até o fim do tempo.","Marque uma volta para amanhã."],"tempo":"Média e longa: em vez de decorar mais hoje, acrescente uma parte por dia, por uma semana.","olhar":"Onde as partes se emendam, você tropeça?","mecRef":"cela; voltas.","textoRef":"Quintiliano XI.2.27 e 33 (por partes; a voz baixa) e XI.2.41 (um verso a mais a cada dia).","cela":"dur","voltas":[1],"texto":"quintiliano-11-2-33","caderno":"nota","notaRot":"O que você decorou"},{"id":"LB-2C","nome":"Os primeiros cartões","tipo":"carta","escada":"LB","degrau":2,"frente":"C","material":"20 cartões, lápis, a caixa com divisórias.","passosIntro":"","passos":["Do seu assunto, faça cartões: pergunta na frente, resposta atrás.","Regras do cartão: uma pergunta só; curta; com as suas palavras; a resposta cabe em uma ou duas linhas.","Monte a caixa: caixa 1, caixa 2, caixa 3. Todos os cartões novos começam na 1.","Faça a primeira revisão: leia a pergunta, responda em voz alta ou no papel antes de virar, vire. Acertou: o cartão vai para a caixa 2. Errou: fica na 1.","Toque em \"revisei a caixa 1\". A partir de hoje, o Pátio diz quais caixas revisar."],"olhar":"Algum cartão ficou com duas perguntas dentro? Divida em dois.","mecRef":"caixas.","textoRef":"a ideia das caixas vem da pesquisa moderna (só na nota de origem, depois da rodada 1b). Par antigo: Hugo VI.3, que marcava as questões \"com uma ou duas palavras na página\" e as cobrava de cor.","assunto":true,"caixas":"liga","texto":"hugo-6-3"},{"id":"LB-2P","nome":"A dívida do dia","tipo":"carta","escada":"LB","degrau":2,"frente":"P","material":"Caderno, o seu assunto.","passosIntro":"","passos":["No fim da sessão de hoje, escreva três perguntas sobre o que acabou de estudar. Sem as respostas.","No começo da próxima sessão, antes de abrir o material, responda as três sem olhar.","Confira. O que errou vira cartão para a caixa 1.","Repita por três sessões seguidas."],"olhar":"As suas perguntas estão ficando melhores? (pedem o porquê, não só o nome)","mecRef":"voltas (na próxima sessão).","textoRef":"Hugo VI.3: \"quantas vezes cobrei de mim mesmo a dívida de cada dia\".","cadernoTxt":"as perguntas de cada dia.","assunto":true,"voltas":[1],"exige":[1],"texto":"hugo-6-3","caderno":"nota","notaRot":"As três perguntas"},{"id":"LB-2V","nome":"Uma semana de caixas","tipo":"prova","escada":"LB","degrau":2,"frente":"V","material":"","passosIntro":"","passos":["Por sete dias, revise as caixas que o Pátio pedir. Faça cartões novos quando estudar.","Siga a regra: acertou, anda uma caixa; errou, volta para a 1.","No sétimo dia, conte quantos cartões estão em cada caixa."],"olhar":"","conferir":["Entendi: as respostas dos cartões fazem sentido para mim","Guardei: há cartões que já chegaram à caixa 3","Sei dizer do meu jeito: os cartões estão escritos com as minhas palavras","Respondi antes de virar, em todos","Fiz pelo menos 4 revisões na semana (não precisa ser todo dia)"],"mecRef":"caixas.","andamento":{"dias":7}},{"id":"LB-3A","nome":"Durma em cima","tipo":"carta","escada":"LB","degrau":3,"frente":"A","material":"O seu assunto, papel.","passosIntro":"","passos":["À noite, perto da hora de dormir, estude uma parte curta do assunto: 15 minutos.","Antes de deitar, faça um recordar de 2 minutos, sem olhar. Guarde a folha virada.","De manhã, antes do celular, faça outro recordar de 2 minutos.","Compare as duas folhas."],"olhar":"De manhã veio alguma coisa que não tinha vindo à noite?","ponte":"Mirante (o fim do dia).","mecRef":"recordar; voltas (manhã seguinte).","textoRef":"Quintiliano XI.2.43: \"o que não se conseguia repetir na hora se encadeia no dia seguinte\".","assunto":true,"timers":{"2":120,"3":120},"voltas":[1],"texto":"quintiliano-11-2-43","faltou":true,"caderno":"faltou"},{"id":"LB-3C","nome":"Misturar os cartões","tipo":"carta","escada":"LB","degrau":3,"frente":"C","material":"Cartões de duas partes diferentes do assunto (ou de dois assuntos).","passosIntro":"","passos":["Separe uns 10 cartões de cada parte.","Primeiro, revise uma parte inteira, depois a outra (em bloco). Anote quantos acertou.","No dia seguinte, embaralhe as duas e revise misturado. Anote.","Para cada cartão errado, escreva no verso: \"por quê?\" e uma linha de explicação."],"olhar":"Misturado parece mais difícil? (costuma parecer, e é aí que firma)","mecRef":"caixas; voltas.","textoRef":"paráfrase da pesquisa sobre prática intercalada e autoexplicação (rodada 1b).","voltas":[1],"exige":[1],"caderno":"nota","notaRot":"Quantos acertou em bloco e misturado"},{"id":"LB-3P","nome":"A prova antes da prova","tipo":"carta","escada":"LB","degrau":3,"frente":"P","material":"O seu assunto, papel.","passosIntro":"","passos":["Faça uma prova de 10 perguntas do seu assunto, do jeito que você acha que cairia (ou do jeito que você ensinaria).","Guarde a prova por 3 dias. Não olhe.","Faça a prova sem consultar, numa cela de 30 min.","Corrija com o material. O que errou vira cartão."],"olhar":"Você errou o que achava que sabia, ou o que sabia que não sabia?","mecRef":"voltas (3 dias); cela.","cadernoTxt":"o que faltou.","assunto":true,"voltas":[3],"exige":[3],"faltou":true,"caderno":"faltou"},{"id":"LB-3V","nome":"As três voltas","tipo":"prova","escada":"LB","degrau":3,"frente":"V","material":"","passosIntro":"","passos":["Escolha o que estudou numa sessão.","Faça um recordar no dia seguinte, em 3 dias e em 7 dias (o app marca as voltas).","Depois de cada recordar, confira e corrija só o que faltou. Não releia tudo entre as voltas."],"olhar":"","conferir":["Entendi: sei explicar o principal","Guardei: na volta do 7º dia faltou pouco","Sei dizer do meu jeito: escrevi sem copiar o texto","Fiz as três voltas, sem reler tudo entre elas"],"mecRef":"recordar; voltas (1, 3, 7).","textoRef":"Hugo III.11: \"trazê-lo de volta muitas vezes, para que não envelheça com uma longa interrupção\".","assunto":true,"timers":{"2":300},"faltou":true,"andamento":{"voltas":[1,3,7]},"texto":"hugo-3-11","caderno":"faltou"},{"id":"LB-4A","nome":"Os lugares da casa","tipo":"carta","escada":"LB","degrau":4,"frente":"A","material":"Papel, lápis, a sua casa.","passosIntro":"","passos":["Escolha 10 lugares da casa, numa ordem de caminhada: a porta, o tapete, o sofá, a janela, a mesa... Lugares diferentes entre si, nem grandes nem pequenos demais.","Marque o 5º e o 10º com um sinal especial (uma mão de ouro no 5º, por exemplo).","Pegue 10 coisas para guardar (uma lista de compras, os passos de um procedimento, os argumentos de um texto, datas).","Ponha cada coisa num lugar, como uma imagem que faz alguma coisa: exagerada, engraçada, colorida. (O leite derramando no tapete; o juiz sentado no sofá com um martelo de queijo.)","Feche os olhos e caminhe pela casa: diga as dez. Depois de trás para frente."],"tempo":"Média: no dia seguinte, recite de novo sem caminhar. Longa: 20 lugares, em dois cômodos.","olhar":"Qual imagem falhou? Ela fazia alguma coisa, ou estava só parada?","mecRef":"recordar.","textoRef":"Retórica a Herênio III.29–31 e 37 (lugares e imagens; marcar cada quinto; imagens que fazem alguma coisa).","voltas":[1],"texto":"herennio-3-37","caderno":"nota","notaRot":"Qual imagem falhou"},{"id":"LB-4C","nome":"Desenhar para lembrar","tipo":"carta","escada":"LB","degrau":4,"frente":"C","material":"Papel, lápis, o seu assunto.","passosIntro":"","passos":["Escolha uma ideia do seu assunto que tenha partes (um processo, uma regra com exceções, uma linha do tempo, uma comparação).","Desenhe-a com o mínimo de palavras: setas, caixas, bonecos, um mapa.","Vire a folha. Redesenhe de memória.","Compare e complete com a outra cor."],"olhar":"O que o desenho guardou que a frase não guardava?","ponte":"Claraboia (o croqui; o desenho de memória).","mecRef":"recordar.","textoRef":"paráfrase da pesquisa sobre palavra e imagem juntas (rodada 1b).","assunto":true,"faltou":true,"caderno":"faltou"},{"id":"LB-4P","nome":"O cartão difícil","tipo":"carta","escada":"LB","degrau":4,"frente":"P","material":"Os cartões que voltaram para a caixa 1 mais vezes.","passosIntro":"","passos":["Separe os 5 cartões que você mais erra.","Para cada um, tente um jeito novo: dividir em dois; fazer a pergunta ao contrário; trocar a resposta por um exemplo seu; pôr uma imagem (ou um lugar da casa); ligar a algo que você já sabe.","Faça os cartões novos e devolva os velhos à caixa 1."],"olhar":"Por que esse cartão era difícil: a pergunta era vaga, a resposta era longa, ou você não tinha entendido?","mecRef":"caixas.","cadernoTxt":"nota \"cartão difícil\" com a mudança feita.","caderno":"nota","notaRot":"Cartão difícil: o que você mudou"},{"id":"LB-4V","nome":"Vinte lugares","tipo":"prova","escada":"LB","degrau":4,"frente":"V","material":"","passosIntro":"","passos":["Monte 20 lugares (dois cômodos, ou a casa e a rua).","Guarde neles 20 coisas do seu assunto.","Recite em ordem, depois de trás para frente, depois diga o 15º sem passar pelos outros.","No dia seguinte, recite de novo."],"olhar":"","conferir":["Entendi: sei o que cada uma das 20 coisas significa, não só o nome","Guardei: no dia seguinte faltaram no máximo 3","Sei dizer do meu jeito: as imagens são minhas, não copiadas","Achei o 15º sem começar do 1º"],"mecRef":"recordar; voltas (1 dia).","textoRef":"Retórica a Herênio III.30: com os lugares em ordem, pode-se começar de cima, de baixo ou do meio.","assunto":true,"andamento":{"voltas":[1]},"texto":"herennio-3-29"},{"id":"LB-5A","nome":"O florilégio de cor","tipo":"carta","escada":"LB","degrau":5,"frente":"A","material":"O Caderno.","passosIntro":"","passos":["Escolha no Caderno cinco trechos que você quer levar consigo.","Guarde um por semana, por partes e em murmúrio (LB-2A).","Depois de decorar cada um, escreva de novo a sua linha \"e você?\" (ela mudou?).","Recite os cinco uma vez por mês, numa volta marcada."],"olhar":"Você já usou algum desses trechos numa conversa, numa decisão, num texto?","mecRef":"voltas (30 dias).","textoRef":"Sêneca 33.8 (\"lembrar é uma coisa, saber é outra\") e 84.7 (digerir, senão vai para a memória e não para a inteligência).","voltas":[7,30],"texto":"seneca-84","caderno":"nota","notaRot":"Os cinco trechos que você escolheu"},{"id":"LB-5C","nome":"O seu sistema","tipo":"carta","escada":"LB","degrau":5,"frente":"C","material":"Papel, as caixas, o seu calendário.","passosIntro":"","passos":["Escolha um objetivo com data (uma prova, uma viagem, uma apresentação) ou um estudo longo (um idioma).","Desenhe o seu plano de memória: quantas caixas, de quantos em quantos dias cada uma, quando entram os cartões novos, quando fazer a prova antes da prova.","Se quiser, ajuste os intervalos das caixas no ⚙.","Use por duas semanas e ajuste uma vez."],"olhar":"O plano coube na semana real?","mecRef":"caixas (intervalos ajustáveis).","cadernoTxt":"o plano, como nota.","caixas":"ajusta","caderno":"nota","notaRot":"O seu plano de memória"},{"id":"LB-5P","nome":"Problema meu","tipo":"carta","escada":"LB","degrau":5,"frente":"P","material":"","passosIntro":"","passos":["Ache um esquecimento seu que se repete: nomes de pessoas, onde deixa as chaves, aniversários, as palavras de um idioma, o que ia dizer numa reunião.","Escreva o problema numa frase.","Invente uma solução com o que a escada ensinou (um lugar, uma imagem, um cartão, uma volta, uma pergunta).","Use por uma semana. Ajuste."],"olhar":"A solução ainda funciona depois de uma semana?","mecRef":"problema meu.","cadernoTxt":"vai como \"problema meu\" e pode virar carta própria, marcada como \"sua\".","problema":true},{"id":"LB-5V","nome":"Ensinar alguém","tipo":"prova","escada":"LB","degrau":5,"frente":"V","material":"","passosIntro":"","passos":["Escolha alguém (um colega, um filho, um amigo, um pai) e uma coisa que você guardou ao longo da escada.","Explique sem olhar, em até 10 minutos.","Ensine também um jeito de lembrar: os lugares, os cartões, ou fechar e escrever.","Peça para a pessoa dizer de volta, com as palavras dela, uma coisa que aprendeu.","Registre o que ensinou, e a quem (iniciais)."],"olhar":"","conferir":["Entendi: respondi as perguntas da pessoa","Guardei: expliquei sem olhar","Sei dizer do meu jeito: dei um exemplo meu","A pessoa conseguiu dizer de volta uma coisa","Fiz para essa pessoa, não para mostrar"],"ponte":"escada Explicar; Oficina (\"Mestre é passar adiante\").","fecha":"Escada Lembrar percorrida. O que você guardou está no Caderno.","mecRef":"passar adiante.","textoRef":"Sêneca 7.8 (\"as pessoas aprendem enquanto ensinam\") e 6.4 (\"nenhum bem é gostoso de ter sem companhia\").","adiante":true,"texto":"seneca-7"}],"travei":[{"id":"T1","nome":"Não entendo nada","txt":"\"Volte um passo. Ache a primeira frase que você entende e a primeira que não entende. Entre as duas está o problema.\" Depois: procure uma explicação em outro lugar (outro livro, um colega, um vídeo curto) só para aquele ponto, e volte ao texto. Texto: Hugo III.13 (\"não ter vergonha de aprender com ninguém\").","fala":"Volte um passo. Ache a primeira frase que você entende e a primeira que não entende: entre as duas está o problema. Procure uma explicação em outro lugar (outro livro, um colega, um vídeo curto) só para aquele ponto, e volte ao texto.","texto":"hugo-3-13"},{"id":"T2","nome":"Não consigo começar","txt":"Cela de 5 minutos, só para abrir o material e copiar o título e a primeira frase. \"Se depois de 5 minutos quiser parar, pare.\" Texto: Sêneca 1.2 (\"ponha a mão no dia de hoje\").","fala":"Cinco minutos, só para abrir o material e copiar o título e a primeira frase. Se depois de cinco minutos quiser parar, pare.","cela":5,"texto":"seneca-1"},{"id":"T3","nome":"Esqueci tudo","txt":"\"Esquecer é o normal; é por isso que se revisa.\" Abre um recordar de 2 minutos: escreva qualquer coisa que restou, até uma palavra. Depois, releia só as partes que faltaram e marque uma volta para amanhã. Texto: Hugo III.11 (\"trazer de volta muitas vezes\").","fala":"Esquecer é o normal; é por isso que se revisa. Em dois minutos, escreva qualquer coisa que restou, até uma palavra. Depois releia só o que faltou.","recordar":2,"volta":1,"texto":"hugo-3-11"},{"id":"T4","nome":"Véspera de prova","txt":"Três passos: (1) lembrar sem olhar os tópicos da prova, numa lista; (2) revisar só o que faltou, sem reler tudo; (3) dormir. Sem assunto novo na véspera. Texto: Hugo III.13 (\"não tenha pressa demais\").","fala":"Três passos: lembre sem olhar os tópicos da prova, numa lista; revise só o que faltou, sem reler tudo; e durma. Nada de assunto novo na véspera.","recordar":5,"texto":"hugo-3-13"},{"id":"T5","nome":"Cansei","txt":"Pausa de 10 minutos com cronômetro: levantar, olhar longe, beber água, andar. Depois, duas escolhas: \"mais uma cela curta\" ou \"por hoje, chega\", que guarda a sessão e marca uma volta para amanhã. Texto: Hugo III.7 (o engenho perde o fio com o trabalho sem medida).","fala":"Dez minutos de pausa: levante, olhe longe, beba água, ande. Depois, mais uma cela curta ou, por hoje, chega.","pausa":10,"volta":1,"texto":"hugo-3-7"}],"traveiFrase":"Travar faz parte de estudar. Escolha uma saída.","textos":[{"id":"hugo-3-7","ref":"Hugo de São Vítor, Didascálicon III.7","lingua":"latim","original":"Ingenium a natura proficiscitur, usu iuvatur, immoderato labore retunditur, et temperato acuitur exercitio. […] Duo sunt quae ingenium exercent: lectio et meditatio.","traducao":"O engenho vem da natureza, ganha com o uso, perde o fio com o trabalho sem medida e se afia com o exercício moderado. […] Duas coisas exercitam o engenho: a leitura e a meditação.","st":"ok"},{"id":"hugo-3-8","ref":"Hugo de São Vítor, Didascálicon III.8","lingua":"latim","original":"Expositio tria continet, litteram, sensum, sententiam. […] Sensus est facilis quaedam et aperta significatio, quam littera prima fronte praefert. Sententia est profundior intelligentia, quae nisi expositione vel interpretatione non invenitur. In his ordo est, ut primum littera, deinde sensus, deinde sententia inquiratur.","traducao":"Explicar um texto tem três partes: a letra, o sentido e o pensamento. […] O sentido é o significado fácil e aberto que a letra mostra à primeira vista. O pensamento é o entendimento mais fundo, que só se acha explicando ou interpretando. A ordem é esta: procurar primeiro a letra, depois o sentido, depois o pensamento.","st":"ok"},{"id":"hugo-3-10","ref":"Hugo de São Vítor, Didascálicon III.10","lingua":"latim","original":"Meditatio est cogitatio frequens cum consilio, quae causam et originem, modum et utilitatem uniuscuiusque rei prudenter investigat. […] Principium ergo doctrinae est in lectione, consummatio in meditatione.","traducao":"Meditar é pensar muitas vezes e com propósito, procurando com cuidado a causa e a origem, o modo e a utilidade de cada coisa. […] O estudo começa na leitura e se completa na meditação.","st":"ok"},{"id":"hugo-3-11","ref":"Hugo de São Vítor, Didascálicon III.11","lingua":"latim","original":"Unus fons est et multi rivuli, quid anfractus fluminum sequeris? Tene fontem et totum habes. […] Debemus ergo in omni doctrina breve aliquid et certum colligere, quod in arcula memoriae recondatur. […] Hoc etiam saepe replicare et de ventre memoriae ad palatum revocare necesse est, ne longa intermissione obsoleat. Unde rogo te, o lector, ne nimium laeteris si multa legeris, sed si multa intellexeris nec tantum intellexeris sed retinere potueris.","traducao":"Há uma fonte e muitos riachos: por que seguir as voltas dos rios? Segure a fonte e terá tudo. […] Em todo estudo devemos juntar algo breve e certo, para guardar na arquinha da memória. […] E é preciso trazê-lo de volta muitas vezes, do fundo da memória até a boca, para que não envelheça com uma longa interrupção. Por isso te peço, leitor: não se alegre demais por ter lido muito, mas por ter entendido muito; e não só entendido, mas conseguido guardar.","st":"ok"},{"id":"hugo-3-13","ref":"Hugo de São Vítor, Didascálicon III.13","lingua":"latim","original":"Primum, ut nullam scientiam, nullam scripturam vilem teneat, secundum, ut a nemine discere erubescat, tertium, ut cum scientiam adeptus fuerit, ceteros non contemnat. […] Nec quantum sciat, sed quantum ignoret, considerat. […] Noli ergo nimis festinare. […] Sapientior omnibus eris, si ab omnibus discere volueris.","traducao":"Primeiro, não ter nenhum saber e nenhum texto por desprezível; segundo, não ter vergonha de aprender com ninguém; terceiro, depois de saber, não desprezar os outros. […] O bom leitor não considera quanto sabe, mas quanto ignora. […] Não tenha pressa demais. […] Você será mais sábio que todos se quiser aprender com todos.","st":"ok"},{"id":"hugo-6-3","ref":"Hugo de São Vítor, Didascálicon VI.3","lingua":"latim","original":"Quoties sophismatum meorum, quae gratia brevitatis una vel duabus in pagina dictionibus signaveram, a memetipso cotidianum exegi debitum, ut etiam sententiarum, quaestionum et oppositionum omnium fere quas didiceram et solutiones memoriter tenerem et numerum! […] Omnia disce, videbis postea nihil esse superfluum. Coartata scientia iucunda non est.","traducao":"Quantas vezes cobrei de mim mesmo a dívida de cada dia com as questões que eu tinha marcado na página com uma ou duas palavras, para guardar de cor as soluções de quase todas as perguntas e objeções que aprendera, e até quantas eram! […] Aprenda tudo: depois verá que nada sobra. Um saber apertado não dá alegria.","st":"ok"},{"id":"seneca-1","ref":"Sêneca, Cartas a Lucílio 1.1–3","lingua":"latim","original":"Vindica te tibi, et tempus quod adhuc aut auferebatur aut subripiebatur aut excidebat collige et serva. […] Sic fiet ut minus ex crastino pendeas, si hodierno manum inieceris. Dum differtur vita transcurrit.","traducao":"Reivindique a si mesmo, e junte e guarde o tempo que até agora lhe tiravam, lhe roubavam ou lhe escapava. […] Assim você vai depender menos do amanhã: ponha a mão no dia de hoje. Enquanto se adia, a vida passa.","st":"ok"},{"id":"seneca-2","ref":"Sêneca, Cartas a Lucílio 2.2–4","lingua":"latim","original":"Nusquam est qui ubique est. […] Distringit librorum multitudo. […] Probatos itaque semper lege, et si quando ad alios deverti libuerit, ad priores redi. […] Et cum multa percurreris, unum excerpe quod illo die concoquas.","traducao":"Quem está em toda parte não está em lugar nenhum. […] Livros demais dispersam. […] Leia sempre os já aprovados e, se um dia quiser desviar para outros, volte aos primeiros. […] E, depois de percorrer muita coisa, tire uma só para digerir naquele dia.","st":"ok"},{"id":"seneca-6","ref":"Sêneca, Cartas a Lucílio 6.4–5","lingua":"latim","original":"In hoc aliquid gaudeo discere, ut doceam. […] Nullius boni sine socio iucunda possessio est. […] Longum iter est per praecepta, breve et efficax per exempla.","traducao":"Alegro-me em aprender alguma coisa justamente para ensiná-la. […] Nenhum bem é gostoso de ter sem companhia. […] O caminho pelas regras é longo; pelos exemplos, curto e eficaz.","st":"ok"},{"id":"seneca-7","ref":"Sêneca, Cartas a Lucílio 7.8","lingua":"latim","original":"Mutuo ista fiunt, et homines dum docent discunt.","traducao":"Isso é de mão dupla: as pessoas aprendem enquanto ensinam.","st":"ok"},{"id":"seneca-33","ref":"Sêneca, Cartas a Lucílio 33.7–9","lingua":"latim","original":"\"Hoc Zenon dixit\": tu quid? \"Hoc Cleanthes\": tu quid? […] Aliud autem est meminisse, aliud scire. […] Aliquid inter te intersit et librum. Quousque disces? Iam et praecipe.","traducao":"\"Isto disse Zenão.\" E você? \"Isto, Cleantes.\" E você? […] Lembrar é uma coisa, saber é outra. […] Que haja alguma diferença entre você e o livro. Até quando vai só aprender? Ensine também.","st":"ok"},{"id":"seneca-56","ref":"Sêneca, Cartas a Lucílio 56.5","lingua":"latim","original":"Animum enim cogo sibi intentum esse nec avocari ad externa; omnia licet foris resonent, dum intus nihil tumultus sit. […] Nam quid prodest totius regionis silentium, si affectus fremunt?","traducao":"Obrigo a mente a ficar atenta a si mesma e a não se deixar chamar para fora; lá fora pode ressoar tudo, contanto que dentro não haja tumulto. […] De que serve o silêncio do bairro inteiro, se os sentimentos fazem barulho?","st":"ok"},{"id":"seneca-84","ref":"Sêneca, Cartas a Lucílio 84.2–7","lingua":"latim","original":"Invicem hoc et illo commeandum est et alterum altero temperandum, ut quidquid lectione collectum est stilus redigat in corpus. Apes, ut aiunt, debemus imitari. […] Quaecumque ex diversa lectione congessimus separare (melius enim distincta servantur), deinde […] in unum saporem varia illa libamenta confundere. […] Concoquamus illa; alioqui in memoriam ibunt, non in ingenium.","traducao":"É preciso ir de uma à outra, ler e escrever, e temperar uma com a outra, para que a escrita dê corpo ao que a leitura juntou. Devemos imitar as abelhas, como se diz. […] Separar o que juntamos de leituras diversas (o que está distinto se guarda melhor) e depois […] misturar esses goles num sabor só. […] Vamos digerir o que lemos; senão, vai para a memória, não para a inteligência.","st":"ok"},{"id":"plinio-7-9","ref":"Plínio, o Jovem, Cartas VII.9.2–3 e 15","lingua":"latim","original":"Utile in primis […] vel ex Graeco in Latinum vel ex Latino vertere in Graecum. […] Simul quae legentem fefellissent, transferentem fugere non possunt. […] Quae legeris hactenus, ut rem argumentumque teneas, quasi aemulum scribere lectisque conferre, ac sedulo pensitare, quid tu quid ille commodius. […] Aiunt enim multum legendum esse, non multa.","traducao":"É muito útil traduzir do grego para o latim ou do latim para o grego. […] O que escaparia a quem lê não escapa a quem traduz. […] Depois de ler algo, guardando só o assunto e o argumento, escreva sobre ele como um rival, compare com o que leu e pese com cuidado o que você fez melhor e o que ele fez. […] Dizem que se deve ler muito, não muitas coisas.","st":"ok"},{"id":"herennio-3-29","ref":"Retórica a Herênio III.29–30","lingua":"latim","original":"Constat igitur artificiosa memoria locis et imaginibus. Locos appellamus eos, qui breviter, perfecte, insignite aut natura aut manu sunt absoluti, […] ut aedes, intercolumnium, angulum, fornicem. […] Nam loci cerae aut cartae simillimi sunt, imagines litteris.","traducao":"A memória treinada é feita de lugares e imagens. Chamamos lugares os que são curtos, completos e marcantes, feitos pela natureza ou pela mão, […] como uma casa, o vão entre duas colunas, um canto, um arco. […] Os lugares são como a cera ou o papel; as imagens, como as letras.","st":"ok"},{"id":"herennio-3-37","ref":"Retórica a Herênio III.37","lingua":"latim","original":"Si non multas nec vagas, sed aliquid agentes imagines ponemus; si egregiam pulcritudinem aut unicam turpitudinem eis adtribuemus […] aut ridiculas res aliquas imaginibus adtribuamus. […] Identidem primos quosque locos imaginum renovandarum causa celeriter animo pervagemus.","traducao":"Ponha imagens que não sejam muitas nem vagas, mas que façam alguma coisa; dê a elas uma beleza rara ou uma feiura única […] ou algo engraçado. […] E, de vez em quando, percorra depressa os lugares na cabeça, para renovar as imagens.","st":"ok"},{"id":"herennio-3-40","ref":"Retórica a Herênio III.40","lingua":"latim","original":"In omni disciplina infirma est artis praeceptio sine summa adsiduitate exercitationis. […] In imaginibus conlocandis exerceri cotidie convenit.","traducao":"Em todo aprendizado, a regra da arte é fraca sem exercício constante. […] Convém exercitar-se todos os dias em colocar as imagens.","st":"ok"},{"id":"quintiliano-11-2-40","ref":"Quintiliano, Instituição oratória XI.2.40–41","lingua":"latim","original":"Si quis tamen unam maximamque a me artem memoriae quaerat, exercitatio est et labor; multa ediscere, multa cogitare, et si fieri potest cotidie, potentissimum est. […] Si pauca primum […] coeperimus ediscere, tum cotidie adiicere singulos versus.","traducao":"Se alguém me pedir a única e maior arte da memória: é o exercício e o trabalho. Decorar muito, pensar muito e, se der, todo dia: nada é mais forte. […] Comece guardando pouco, e acrescente um verso a cada dia.","st":"ok"},{"id":"quintiliano-11-2-43","ref":"Quintiliano, Instituição oratória XI.2.43","lingua":"latim","original":"Mirum dictu est nec in promptu ratio, quantum nox interposita adferat firmitatis […]; quae statim referri non poterant, contexuntur postera die, confirmatque memoriam illud tempus, quod esse in causa solet oblivionis.","traducao":"É espantoso, e a razão não está à vista, quanta firmeza uma noite no meio dá à memória […]: o que não se conseguia repetir na hora se encadeia no dia seguinte, e o próprio tempo, que costuma causar o esquecimento, firma a memória.","st":"ok"},{"id":"quintiliano-11-2-33","ref":"Quintiliano, Instituição oratória XI.2.27 e 33","lingua":"latim","original":"Si longior complectenda memoria fuerit oratio, proderit per partes ediscere. […] Excitandus est voce, ut duplici motu iuvetur memoria dicendi et audiendi. Sed haec vox sit modica et magis murmur.","traducao":"Se for preciso guardar um texto longo, ajuda decorá-lo por partes. […] Acorde a mente com a voz, para que a memória ganhe com dois movimentos, o de falar e o de ouvir. Mas que seja voz baixa, quase um murmúrio.","st":"ok"},{"id":"cicero-oratore-2-353","ref":"Cícero, Do orador II.353–354","lingua":"latim","original":"Simonides dicitur ex eo, quod meminisset quo eorum loco quisque cubuisset, demonstrator unius cuiusque sepeliendi fuisse; hac tum re admonitus invenisse fertur ordinem esse maxime, qui memoriae lumen adferret.","traducao":"Conta-se que Simônides, lembrando o lugar em que cada um estava à mesa, mostrou quem era cada um, para que fosse enterrado; e que, avisado por isso, descobriu que a ordem é o que mais ilumina a memória.","st":"ok"},{"id":"montaigne-1-26-teste","ref":"Montaigne, Ensaios I.26","lingua":"francês","original":"Un conducteur qui eust plustost la teste bien faicte que bien pleine. […] Sçavoir par cœur n'est pas sçavoir : c'est tenir ce qu'on a donné en garde à sa memoire.","traducao":"Um guia que tivesse a cabeça mais bem-feita do que bem cheia. […] Saber de cor não é saber: é guardar o que se deu à memória para guardar.","st":"ok"},{"id":"montaigne-1-26-abelhas","ref":"Montaigne, Ensaios I.26","lingua":"francês","original":"Les abeilles pillotent deçà delà les fleurs, mais elles en font apres le miel, qui est tout leur ; ce n'est plus thin ny marjolaine.","traducao":"As abelhas pilham as flores aqui e ali, mas depois fazem com elas o mel, que é todo delas: já não é tomilho nem manjerona.","st":"ok"},{"id":"montaigne-1-26-visages","ref":"Montaigne, Ensaios I.26","lingua":"francês","original":"Que ce qu'il viendra d'apprendre, il le lui face mettre en cent visages et accommoder à autant de divers subjets, pour voir s'il l'a encore bien pris et bien faict sien. […] C'est tesmoignage de crudité et indigestion que de regorger la viande comme on l'a avallée.","traducao":"Que ele ponha o que acabou de aprender em cem rostos e o aplique a outros tantos assuntos, para ver se de fato o pegou e o fez seu. […] Devolver a comida do jeito que foi engolida é sinal de que ficou crua e não foi digerida.","st":"ok"},{"id":"descartes-discurso-2","ref":"Descartes, Discurso do método II","lingua":"francês","original":"Le second, de diviser chacune des difficultés que j'examinerois, en autant de parcelles qu'il se pourroit, et qu'il seroit requis pour les mieux résoudre. Le troisième, de conduire par ordre mes pensées, en commençant par les objets les plus simples et les plus aisés à connoître, pour monter peu à peu comme par degrés jusques à la connoissance des plus composés. […] Et le dernier, de faire partout des dénombrements si entiers et des revues si générales, que je fusse assuré de ne rien omettre.","traducao":"A segunda, dividir cada dificuldade que eu examinasse em tantas parcelas quanto possível e quanto fosse preciso para resolvê-la melhor. A terceira, conduzir por ordem os meus pensamentos, começando pelas coisas mais simples e mais fáceis de conhecer, para subir pouco a pouco, como por degraus, até as mais compostas. […] E a última, fazer em tudo contagens tão completas e revisões tão gerais que eu tivesse certeza de não esquecer nada.","st":"ok"},{"id":"bacon-studies","ref":"Francis Bacon, \"Dos estudos\" (Ensaios, 1625)","lingua":"inglês","original":"Read not to contradict and confute; nor to believe and take for granted; nor to find talk and discourse; but to weigh and consider. Some books are to be tasted, others to be swallowed, and some few to be chewed and digested. […] Reading maketh a full man; conference a ready man; and writing an exact man.","traducao":"Não leia para contradizer e refutar, nem para acreditar e dar por certo, nem para achar assunto de conversa, mas para pesar e considerar. Alguns livros são para provar, outros para engolir, e uns poucos para mastigar e digerir. […] A leitura faz o homem cheio; a conversa, o homem pronto; a escrita, o homem exato.","st":"ok"}],"epigrafe":"hugo-3-7","conferirFixo":["Entendi","Guardei","Sei dizer do meu jeito"]};
+/*DADOS-FIM*/
+
+const AJUDA = [
+  {nome:"CVV — Centro de Valorização da Vida", contato:"Ligue 188 (gratuito, 24 horas, todo o Brasil). Também há chat em cvv.org.br.", quando:"Para conversar quando a coisa pesa demais.", conf:"2026-12-02"},
+  {nome:"Saúde", contato:"Unidade Básica de Saúde ou CAPS do seu bairro (SUS). Em emergência: 192 (SAMU).", quando:"Ansiedade que não passa, sono ruim por semanas, sofrimento que atrapalha a vida.", conf:"2026-12-02"}
+];
+
+/* ================= BASE ================= */
+const KEY = "claustro-v1";
+const $ = s => document.querySelector(s);
+const esc = fEsc;
+const VEL = Math.max(1, +(new URLSearchParams(location.search).get("vel")) || 1);   // ?vel=30 acelera os cronômetros (teste)
+const C = Object.fromEntries(DADOS.cartas.map(c => [c.id, c]));
+const T = Object.fromEntries(DADOS.textos.map(t => [t.id, t]));
+const TV = Object.fromEntries(DADOS.travei.map(e => [e.id, e]));
+const GAL = DADOS.galerias[0];
+const FR = Object.fromEntries(GAL.frentes.map(f => [f.id, f.nome]));
+const ESC = Object.fromEntries(GAL.escadas.map(e => [e.id, e]));
+const FRENTES = ["A", "C", "P"];
+const ESCADA = "LB";
+const TIPOS = {trecho:"Trecho", nota:"Nota", faltou:"O que faltou", ensinei:"Ensinei"};
+const VAZIO = () => ({v:1, ajustes:{som:true, voz:false, acesa:true, dur:30, pausa:5, semana:null, letra:"normal", tema:"auto"},
+  assuntos:[], assuntoAtual:null, feitas:{}, provas:{}, registros:[], caderno:[], voltas:[], andamento:[],
+  caixas:{ligadas:false, n:3, int:[1,3,7], ult:[]}, jaSei:[], problemas:[], proprias:[], passados:[],
+  sessoes:0, ultima:null, ultFrente:null, boas:false, exportado:null});
+let S;
+try{ const o = JSON.parse(localStorage.getItem(KEY) || "null") || {}; S = Object.assign(VAZIO(), o);
+  S.ajustes = Object.assign(VAZIO().ajustes, o.ajustes || {}); S.caixas = Object.assign(VAZIO().caixas, o.caixas || {}); }
+catch(e){ S = VAZIO(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Não deu para guardar neste aparelho."); } }
+const pad = n => String(n).padStart(2, "0");
+const hoje = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const diasEntre = (a, b) => Math.round((new Date(b + "T12:00") - new Date(a + "T12:00")) / 864e5);
+const dataBr = iso => (iso.length > 10 ? new Date(iso) : new Date(iso + "T12:00")).toLocaleDateString("pt-BR", {day:"numeric", month:"short", year:"numeric"});
+const horaBr = ms => new Date(ms).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+const fmt = s => `${Math.floor(s/60)}:${pad(Math.floor(s%60))}`;
+const minTxt = s => s < 60 ? `${s} s` : `${Math.round(s/60)} min`;
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function meiaNoite(dias){ const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + dias); return d.getTime(); }
+const quandoDe = d => d < 1 ? Date.now() + Math.round(d * 864e5) : meiaNoite(d);
+const voltaTxt = d => d < 1 ? "1 hora" : (d === 1 ? "amanhã" : d + " dias");
+function toast(msg){
+  let el = $("#toast");
+  if(!el){ el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status");
+    el.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tinta);color:var(--papel);padding:10px 16px;border-radius:10px;z-index:60;font-size:.92em;max-width:90vw;text-align:center";
+    document.body.appendChild(el); }
+  el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 2600);
+}
+function baixar(nome, txt, tipo = "application/json"){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type:tipo})); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const assuntoNome = id => { const a = S.assuntos.find(x => x.id === id); return a ? a.nome : ""; };
+const assuntosAtivos = () => S.assuntos.filter(a => !a.arquivado);
+
+/* ================= SOM, VOZ E TELA ACESA ================= */
+let AC = null;
+function ac(){ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === "suspended") AC.resume(); return AC; }
+function tom(freq, ini, dur, vol){
+  const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + ini;
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+/* o sino: fundamental e dois parciais, decaimento longo; sem graves, para o alto-falante do celular */
+function sino(){ if(!S.ajustes.som) return; try{ tom(880, 0, 2.6, 0.32); tom(1320, 0, 1.8, 0.12); tom(2200, 0, 0.9, 0.05); tom(880, 1.2, 2.4, 0.22); }catch(e){} }
+function sinoSuave(){ if(!S.ajustes.som) return; try{ tom(660, 0, 2.2, 0.22); tom(990, 0, 1.4, 0.07); }catch(e){} }
+function falar(t){
+  if(!S.ajustes.voz || !S.ajustes.som || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR";
+    const v = speechSynthesis.getVoices().find(v => /^pt/i.test(v.lang)); if(v) u.voice = v; u.rate = 0.95; speechSynthesis.speak(u); }catch(e){}
+}
+let WAKE = null;
+async function acender(){ if(!S.ajustes.acesa || WAKE) return; try{ if(navigator.wakeLock){ WAKE = await navigator.wakeLock.request("screen"); WAKE.addEventListener("release", () => WAKE = null); } }catch(e){} }
+function apagar(){ try{ WAKE && WAKE.release(); }catch(e){} WAKE = null; }
+
+/* ================= PROGRESSO ================= */
+const portaFeitas = () => GAL.porta.filter(id => S.feitas[id]).length;
+const portaOk = () => portaFeitas() >= GAL.portaAbreCom;
+function aberto(e, n){
+  const es = ESC[e]; if(!es || !es.degraus) return false;
+  if(S.jaSei.includes(e + "/" + n)) return true;
+  if(n === 1) return portaOk();
+  if(!aberto(e, n - 1)) return false;
+  const d = es.degraus[n - 2];
+  return FRENTES.filter(f => S.feitas[d.cartas[f]]).length >= 2 && !!S.provas[d.prova];
+}
+function cartaAberta(c){
+  if(!c) return false;
+  if(c.tipo === "porta" || c.tipo === "propria") return true;
+  return aberto(c.escada, c.degrau);
+}
+function rotuloCarta(c){
+  if(c.tipo === "porta") return "Porta · Primeiras lições";
+  if(c.tipo === "propria") return ESC[c.escada].nome + " · carta sua";
+  if(!c.escada) return c.nome;
+  return `${ESC[c.escada].nome} · ${c.degrau} ${DADOS.degraus[c.degrau-1]} · ${c.tipo === "prova" ? "prova" : FR[c.frente]}`;
+}
+const emAndamento = id => S.andamento.find(a => a.carta === id && !a.fechada);
+function sugestao(){
+  const pf = GAL.porta.find(id => !S.feitas[id]);
+  if(!portaOk()) return {id:pf, rot:"Porta · Primeiras lições"};
+  const ok = e => e && ESC[e] && ESC[e].degraus;
+  const e = ok(S.ajustes.semana) ? S.ajustes.semana : (ok(S.ultima) ? S.ultima : ESCADA);
+  const es = ESC[e], pre = (S.ajustes.semana === e ? "Escada da semana · " : "");
+  let top = 0; for(let n = 1; n <= 5; n++) if(aberto(e, n)) top = n;
+  if(top === 0) return pf ? {id:pf, rot:"Porta · Primeiras lições"} : {id:es.degraus[0].cartas.A, rot:pre + es.nome};
+  const d = es.degraus[top - 1];
+  const faltam = FRENTES.map(f => d.cartas[f]).filter(id => !S.feitas[id]);
+  if(faltam.length <= 1 && !S.provas[d.prova] && !emAndamento(d.prova)) return {id:d.prova, rot:pre + es.nome};
+  if(faltam.length){
+    const k = S.ultFrente ? FRENTES.indexOf(S.ultFrente) + 1 : 0;
+    const ord = FRENTES.slice(k).concat(FRENTES.slice(0, k));
+    const f = ord.find(f => faltam.includes(d.cartas[f]));
+    return {id:d.cartas[f], rot:pre + es.nome};
+  }
+  const todas = es.degraus.flatMap(x => FRENTES.map(f => x.cartas[f]));
+  todas.sort((a, b) => (S.feitas[a] || 0) - (S.feitas[b] || 0));
+  return {id:todas[0], rot:pre + es.nome + " · percorrida"};
+}
+
+/* ---------- voltas e caixas ---------- */
+function marcarVolta(dias, o){
+  const v = Object.assign({id:novoId(), dias, quando:quandoDe(dias), criada:Date.now()}, o);
+  S.voltas.push(v); return v;
+}
+const voltasHoje = () => S.voltas.filter(v => !v.feita && v.quando <= Date.now()).sort((a, b) => a.quando - b.quando);
+const voltasFuturas = () => S.voltas.filter(v => !v.feita && v.quando > Date.now()).sort((a, b) => a.quando - b.quando);
+function caixasHoje(){
+  const cx = S.caixas; if(!cx.ligadas) return [];
+  const h = hoje(), out = [];
+  for(let k = 0; k < cx.n; k++){ const u = cx.ult[k]; if(!u || diasEntre(u, h) >= cx.int[k]) out.push(k); }
+  return out;
+}
+function ligarCaixas(n){
+  const cx = S.caixas; cx.ligadas = true; cx.n = n; cx.int = n === 5 ? [1,2,4,8,16] : [1,3,7];
+  cx.ult = Array.from({length:n}, () => hoje());
+}
+
+/* ================= CARTAS ================= */
+const ICO = {
+  porta:'<path d="M4 20V10l8-6 8 6v10M9 20v-6a3 3 0 0 1 6 0v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  lb:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M8 9V5h8v4M4 13h16"/></g>',
+  prova:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="m16 17 2 2 3-4"/></g>',
+  tv:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12c3-6 5 6 8 0s5 6 8 0"/></g>',
+  cela:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l3 2M10 3h4"/></g>'
+};
+const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : "var(--e-lb)";
+const icoDe = c => c.tipo === "porta" ? ICO.porta : (c.tipo === "prova" ? ICO.prova : ICO.lb);
+function cartaHTML(c, extra = {}){
+  return fCarta(Object.assign({c:corDe(c), icone:icoDe(c), naipe:c.tipo === "porta" ? "Porta" : ESC[c.escada].nome,
+    num:c.tipo === "porta" ? c.n : (c.degrau || null), titulo:c.nome,
+    sub:c.tipo === "porta" ? (c.ref || "Primeiras lições") : (c.tipo === "prova" ? (emAndamento(c.id) ? "prova · em andamento" : "prova") : (c.tipo === "propria" ? "carta sua" : FR[c.frente])),
+    meta:c.degrau ? DADOS.degraus[c.degrau-1] : "",
+    feita:!!(c.tipo === "prova" ? S.provas[c.id] : S.feitas[c.id]), fechada:!cartaAberta(c), acao:`fichaCarta('${c.id}')`}, extra));
+}
+function cartaPorId(id){ return C[id] || S.proprias.find(p => p.id === id); }
+function textoHTML(id){
+  const t = T[id]; if(!t) return "";
+  return `<div class="fonte" onclick="this.classList.toggle('ver')"><div>${esc(t.traducao)}</div>
+    <div class="discreto peq" style="margin-top:6px">${esc(t.ref)} · <span style="text-decoration:underline">original</span></div>
+    <div class="orig">${esc(t.original)}</div></div>`;
+}
+function fichaCarta(id){
+  const c = cartaPorId(id); if(!c) return;
+  const ab = cartaAberta(c), k = S.feitas[c.id] || 0, and = emAndamento(c.id);
+  let corpo = "";
+  if(c.material) corpo += `<div class="ff-nota"><b>Material</b>${esc(c.material)}</div>`;
+  if(c.passos && c.passos.length) corpo += (c.passosIntro ? `<p>${esc(c.passosIntro)}:</p>` : "") + `<ol>${c.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`;
+  if(c.conferir) corpo += `<div class="ff-nota"><b>Conferir</b>${c.conferir.map(x => "☐ " + esc(x)).join("<br>")}</div>`;
+  if(c.tempo) corpo += `<div class="ff-nota"><b>Mais tempo</b>${esc(c.tempo)}</div>`;
+  if(c.ponte) corpo += `<div class="ff-nota"><b>Ponte</b>${esc(c.ponte)}</div>`;
+  if(c.texto && T[c.texto]) corpo += `<p class="discreto peq">Texto: ${esc(T[c.texto].ref)}</p>`;
+  if(and) corpo += `<p class="peq" style="color:var(--ok)">Em andamento desde ${dataBr(and.desde)}. O Pátio mostra o passo de cada dia.</p>`;
+  else if(k) corpo += `<p class="peq" style="color:var(--ok)">Feita ${k}×${c.tipo === "prova" ? (S.provas[c.id] ? " · degrau seguinte aberto" : " · lista ainda incompleta") : ""}</p>`;
+  let botoes = "";
+  if(ab){
+    if(c.escada && ESC[c.escada].degraus && c.tipo !== "propria") botoes += `<button class="bt sec" onclick="escadaSemana('${c.escada}')">Escada da semana</button>`;
+    if(!and) botoes += `<button class="bt" onclick="fFechar();abrirCarta('${c.id}')">${k ? "Fazer de novo" : "Fazer agora"}</button>`;
+  } else {
+    corpo = `<div class="ff-nota"><b>Degrau fechado</b>${c.degrau === 1 ? `Abre quando ${GAL.portaAbreCom} das 7 cartas da Porta estiverem feitas.` : `Abre com 2 cartas do degrau ${DADOS.degraus[c.degrau-2]} e a prova.`}</div>` + corpo;
+    botoes += `<button class="bt sec" onclick="jaSei('${c.escada}',${c.degrau})">Já sei fazer</button>`;
+  }
+  fFicha({c:corDe(c), icone:icoDe(c), kicker:rotuloCarta(c), titulo:c.nome,
+    info:c.tipo === "carta" ? [{t:FR[c.frente], on:true}, {t:DADOS.degraus[c.degrau-1]}] : (c.tipo === "prova" ? [{t:"prova", on:true}] : []),
+    corpo, botoes, classeFechar:"bt sec"});
+}
+function escadaSemana(e){ S.ajustes.semana = e; save(); fFechar(); render(); toast(`${ESC[e].nome} é a escada da semana.`); }
+function jaSei(e, n){
+  if(!confirm(`Abrir o degrau ${DADOS.degraus[n-1]} de ${ESC[e].nome} sem fazer os anteriores?`)) return;
+  for(let i = 1; i <= n; i++) if(!S.jaSei.includes(e + "/" + i)) S.jaSei.push(e + "/" + i);
+  save(); fFechar(); render(); toast(`Degrau ${DADOS.degraus[n-1]} aberto.`);
+}
+
+/* ================= NAVEGAÇÃO ================= */
+let ABA = "patio";
+const ABAS = [["patio","Pátio"],["galerias","Galerias"],["caderno","Caderno"],["estante","Estante"]];
+function topoHTML(){
+  return `<div class="f-cab"><h1>Claustro</h1><p>Galeria do Estudo · artes liberais</p>
+    <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA === "ajustes" ? ' aria-current="page"' : ""} onclick="irAba('ajustes')">⚙</button></div>
+    <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${ABA === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
+}
+function aplicarAjustes(){
+  if(S.ajustes.tema === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.dataset.theme = S.ajustes.tema;
+  document.body.classList.toggle("grande", S.ajustes.letra === "grande");
+}
+function render(){
+  aplicarAjustes();
+  $("#topo").innerHTML = topoHTML();
+  $("#main").innerHTML = ({patio:telaPatio, galerias:telaGalerias, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, ajuda:telaAjuda})[ABA]();
+  fNotiMarca();
+}
+function irAba(k){ ABA = k; render(); window.scrollTo(0, 0); }
+
+/* ================= PÁTIO ================= */
+function telaPatio(){
+  const sg = sugestao(), c = cartaPorId(sg.id);
+  let h = `<div class="f-dia"><h2>Hoje</h2><span>${new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</span></div>`;
+  h += pocoHTML();
+  const as = S.assuntoAtual && assuntoNome(S.assuntoAtual);
+  h += `<div class="cartao"><div class="etq">Cela de hoje · ${esc(sg.rot)}</div><div class="hoje-grade">${cartaHTML(c)}
+    <div><p style="margin:0 0 6px"><b>${esc(c.nome)}</b></p><p class="discreto peq mat">${esc(c.material || "")}</p>
+      <button class="assunto-chip" onclick="escolherAssunto()">${as ? "Assunto: " + esc(as) : "+ assunto"}</button>
+      <div class="durs" role="group" aria-label="Duração">${[15,30,50].map(d => `<button class="chip ${S.ajustes.dur === d ? "on" : ""}" onclick="S.ajustes.dur=${d};save();render()">${d} min</button>`).join("")}</div>
+      <button class="bt grande" onclick="abrirCarta('${c.id}')">Começar</button>
+      <button class="lnk" onclick="irAba('galerias')">escolher outra</button></div></div></div>`;
+  h += `<p><button class="travei" onclick="celaLivre()">${fSvg(ICO.cela)} Cela livre</button><button class="travei" onclick="travei()">${fSvg(ICO.tv)} Travei</button></p>`;
+  if(!portaOk()) h += `<p class="discreto peq">Porta: ${portaFeitas()} de 7. As escadas abrem com ${GAL.portaAbreCom}.</p>`;
+  const fut = voltasFuturas();
+  if(fut.length){ const v = fut[0];
+    h += `<p class="discreto peq">Próxima volta: ${esc(rotuloVolta(v))}, ${v.dias < 1 ? "às " + horaBr(v.quando) : new Date(v.quando).toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"short"})}.</p>`; }
+  h += `<p class="contador">${S.sessoes} ${S.sessoes === 1 ? "sessão" : "sessões"}</p>`;
+  return h;
+}
+function rotuloVolta(v){
+  const c = v.carta && cartaPorId(v.carta), a = v.assunto ? assuntoNome(v.assunto) : "";
+  if(v.prova) return `${c ? c.nome : "Prova"} (prova)`;
+  return (c ? c.nome : "Estudo") + (a ? " · " + a : "");
+}
+function pocoHTML(){
+  const vs = voltasHoje(), cx = caixasHoje(), and = S.andamento.filter(a => !a.fechada && a.dias);
+  if(!vs.length && !cx.length && !and.length) return "";
+  let h = `<div class="poco"><div class="etq">Do poço</div>`;
+  for(const v of vs){
+    h += `<div class="linha"><div><b>${v.dias < 1 ? "Volta de 1 hora" : "Volta de " + (v.dias === 1 ? "1 dia" : v.dias + " dias")}</b><small>${esc(rotuloVolta(v))}</small></div>
+      <div class="acoes"><button class="bt mini" onclick="fazerVolta('${v.id}')">Recordar</button><button class="lnk peq" onclick="adiarVolta('${v.id}')">hoje não</button></div></div>`;
+  }
+  if(cx.length) h += `<div class="linha"><div><b>Caixas de hoje</b><small>acertou, anda uma caixa; errou, volta para a 1 · <button class="lnk peq" onclick="comoCaixas()">como funciona</button></small></div>
+      <div class="acoes" style="flex-wrap:wrap;justify-content:flex-end">${cx.map(k => `<button class="bt mini" onclick="revisei(${k})">Revisei a ${k + 1}</button>`).join("")}</div></div>`;
+  for(const a of and){
+    const n = diasEntre(a.desde, hoje()) + 1, c = cartaPorId(a.carta);
+    h += `<div class="linha"><div><b>${esc(c.nome)}</b><small>${n >= a.dias ? "a semana fechou: confira a prova" : `prova em andamento · dia ${n} de ${a.dias} · revise as caixas que vencerem`}</small></div>
+      <div class="acoes">${n >= a.dias ? `<button class="bt mini" onclick="fecharProva('${a.id}')">Conferir</button>` : ""}</div></div>`;
+  }
+  return h + `</div>`;
+}
+function revisei(k){ S.caixas.ult[k] = hoje(); S.sessoes++; save(); render(); toast(`Caixa ${k + 1} revisada.`); }
+function adiarVolta(id){ const v = S.voltas.find(x => x.id === id); if(!v) return; v.quando = meiaNoite(1); save(); render(); toast("Fica para amanhã."); }
+function comoCaixas(){
+  const cx = S.caixas;
+  fFicha({c:"var(--e-lb)", icone:ICO.lb, kicker:"Lembrar", titulo:"As caixas de cartões", classeFechar:"bt sec", corpo:
+    `<p>Os cartões são de papel: pergunta na frente, resposta atrás. Ficam numa caixa com ${cx.n} divisórias.</p>
+     <ol><li>Leia a pergunta e <b>responda antes de virar</b>.</li><li>Acertou: o cartão anda uma caixa. Errou: volta para a caixa 1.</li><li>Cartões novos entram sempre na caixa 1.</li></ol>
+     <p>${cx.int.map((d, k) => `Caixa ${k + 1}: ${d === 1 ? "todo dia" : "a cada " + d + " dias"}`).join("<br>")}</p>
+     <p class="discreto peq">O app só guarda quando cada caixa foi revisada. Não conta cartões nem acertos. Atraso não pesa: a caixa só aparece como de hoje.</p>`});
+}
+/* escolher ou criar um assunto; "depois" é o que fazer em seguida (dentro de uma carta) */
+let DEPOIS_ASSUNTO = null;
+function escolherAssunto(depois){
+  DEPOIS_ASSUNTO = depois || null;
+  const at = assuntosAtivos();
+  fFicha({c:"var(--e-porta)", icone:ICO.porta, kicker:"Assunto", titulo:"O que você está estudando", classeFechar:"bt sec",
+    corpo:`${at.length ? `<div class="chips">${at.map(a => `<button class="chip ${S.assuntoAtual === a.id ? "on" : ""}" onclick="usarAssunto('${a.id}')">${esc(a.nome)}</button>`).join("")}</div>` : `<p class="discreto">Ainda não há assunto. Escreva um: o que você precisa ou quer estudar agora.</p>`}
+      ${at.length < 3 ? `<label for="novoAs">Novo assunto</label><input type="text" id="novoAs" placeholder="Inglês: verbos irregulares" maxlength="60">
+      <label for="novoPq">Para quê? (opcional)</label><input type="text" id="novoPq" placeholder="ler livros no original" maxlength="80"><p class="erro" id="asErro"></p>` : `<p class="discreto peq">São no máximo 3 assuntos ativos. Arquive um no ⚙ para abrir espaço.</p>`}`,
+    botoes:at.length < 3 ? `<button class="bt" onclick="criarAssunto()">Guardar</button>` : ""});
+}
+function usarAssunto(id){ S.assuntoAtual = id; save(); fFechar(); depoisAssunto(); }
+function criarAssunto(){
+  const n = $("#novoAs").value.trim(); if(!n){ $("#asErro").textContent = "Escreva o nome do assunto."; return; }
+  const a = {id:novoId(), nome:n, praque:$("#novoPq").value.trim(), criado:hoje()};
+  S.assuntos.push(a); S.assuntoAtual = a.id; save(); fFechar(); depoisAssunto();
+}
+function depoisAssunto(){ if(DEPOIS_ASSUNTO === "flow" && F){ F.assunto = S.assuntoAtual; desenharFlow(); } else render(); DEPOIS_ASSUNTO = null; }
+
+/* ================= GALERIAS ================= */
+function mapaSVG(){
+  return `<svg class="mapa" viewBox="0 0 320 320" role="img" aria-label="Planta do claustro: a galeria do Estudo está acesa; Trivium e Quadrivium ainda fechadas; a entrada é a Porta">
+    <g class="gal acesa" onclick="document.getElementById('g-estudo').scrollIntoView({behavior:'smooth'})"><rect x="20" y="20" width="280" height="58" rx="6"/><text x="160" y="48" text-anchor="middle">Estudo</text><text class="pq" x="160" y="66" text-anchor="middle">galeria acesa</text></g>
+    <g class="gal apagada" onclick="galeriaFechada('trivium')"><rect x="242" y="86" width="58" height="148" rx="6"/><text x="271" y="160" text-anchor="middle" transform="rotate(90 271 160)">Trivium</text></g>
+    <g class="gal apagada" onclick="galeriaFechada('quadrivium')"><rect x="20" y="86" width="58" height="148" rx="6"/><text x="49" y="160" text-anchor="middle" transform="rotate(-90 49 160)">Quadrivium</text></g>
+    <g class="gal acesa" onclick="document.getElementById('g-porta').scrollIntoView({behavior:'smooth'})"><rect x="20" y="242" width="280" height="58" rx="6"/><text x="160" y="270" text-anchor="middle">Porta</text><text class="pq" x="160" y="288" text-anchor="middle">primeiras lições · ${portaFeitas()} de 7</text></g>
+    <rect class="jardim" x="92" y="92" width="136" height="136" rx="4"/><path class="jardim" d="M160 92v52M160 176v52M92 160h52M176 160h52"/>
+    <circle class="agua" cx="160" cy="160" r="15"/><text class="pq" x="160" y="200" text-anchor="middle">poço</text>
+  </svg>`;
+}
+function galeriaFechada(id){
+  const g = DADOS.galerias.find(x => x.id === id);
+  fFicha({c:"var(--e-porta)", icone:ICO.porta, kicker:"Galeria", titulo:g.nome, classeFechar:"bt sec",
+    corpo:`<p>${esc(g.artes.join(", "))}.</p><p class="discreto">Ainda fechada. Abre numa próxima versão, depois que a galeria do Estudo estiver completa.</p>`});
+}
+function telaGalerias(){
+  let h = mapaSVG();
+  if(T[DADOS.epigrafe]) h += `<p class="epigrafe">${esc(T[DADOS.epigrafe].traducao.split("[…]").pop().trim())}<br><span class="discreto peq" style="font-family:'Source Sans 3',sans-serif">${esc(T[DADOS.epigrafe].ref)}</span></p>`;
+  h += `<h2 class="sub" id="g-porta">Porta · Primeiras lições <span class="discreto peq" style="font-family:inherit;font-weight:400">${portaFeitas()} de 7</span></h2>
+    <div class="f-mao mini">${GAL.porta.map(id => cartaHTML(C[id])).join("")}</div>`;
+  h += `<h2 class="sub" id="g-estudo">Galeria do Estudo</h2>`;
+  for(const es of GAL.escadas){
+    if(!es.degraus){ h += `<div class="preparo"><b>${esc(es.nome)}</b><span class="peq">em preparação</span></div>`; continue; }
+    const n = es.degraus.reduce((a, d) => a + FRENTES.filter(f => S.feitas[d.cartas[f]]).length + (S.provas[d.prova] ? 1 : 0), 0);
+    h += `<div class="escada"><h3><span>${esc(es.nome)}${S.ajustes.semana === es.id ? ' <small>· escada da semana</small>' : ""}</span><small>${n} de 20</small></h3>
+      <div class="grade"><span></span>${FRENTES.map(f => `<span class="cab">${esc(FR[f])}</span>`).join("")}<span class="cab">Prova</span>
+      ${es.degraus.map(d => { const ab = aberto(es.id, d.n);
+        return `<span class="deg">${d.n}<small>${esc(DADOS.degraus[d.n-1])}</small></span>` +
+          [...FRENTES.map(f => d.cartas[f]), d.prova].map(id => { const c = C[id], feita = c.tipo === "prova" ? S.provas[id] : S.feitas[id], and = emAndamento(id);
+            return `<button class="cel${c.tipo === "prova" ? " prova" : ""}${feita ? " feita" : ""}${and && !feita ? " andando" : ""}${ab ? "" : " fechada arc"}" onclick="fichaCarta('${id}')" aria-label="${esc(c.nome)}${feita ? " (feita)" : ""}${and ? " (em andamento)" : ""}${ab ? "" : " (fechada)"}">${esc(c.nome)}</button>`; }).join(""); }).join("")}
+      </div>`;
+    const pr = S.proprias.filter(p => p.escada === es.id);
+    if(pr.length) h += `<div class="etq" style="margin-top:12px">Cartas suas</div><div class="f-mao mini">${pr.map(p => cartaHTML(p)).join("")}</div>`;
+    h += `</div>`;
+  }
+  h += `<p class="discreto peq">Cada degrau abre com 2 cartas do degrau anterior (em qualquer frente) e a prova, ou com "já sei fazer".</p>`;
+  return h;
+}
+
+/* ================= CADERNO ================= */
+let FILTRO = "todas", FASS = "", BUSCA = "";
+function filtrarCaderno(){
+  const q = BUSCA.toLowerCase();
+  return S.caderno.filter(e => (FILTRO === "todas" || e.tipo === FILTRO) && (!FASS || e.assunto === FASS) &&
+    (!q || [e.texto, e.voce, e.fonte].some(x => x && x.toLowerCase().includes(q))));
+}
+function entradasHTML(es){
+  if(!S.caderno.length) return `<div class="cartao"><p style="margin:0">O seu florilégio. Cada carta deixa uma linha aqui, e você pode copiar um trecho do que está lendo a qualquer hora, com a sua linha embaixo: <i>e você?</i></p></div>`;
+  if(!es.length) return `<p class="discreto">Nenhuma entrada com esse filtro.</p>`;
+  return es.map(e => { const c = e.carta && cartaPorId(e.carta);
+    return `<button class="entrada" onclick="fichaEntrada('${e.id}')"><div class="meta"><span class="tipo">${TIPOS[e.tipo] || "Nota"}</span>${dataBr(e.data)}${e.assunto ? " · " + esc(assuntoNome(e.assunto)) : ""}${c ? " · " + esc(c.nome) : ""}</div>
+      ${e.fonte ? `<p class="peq discreto">${esc(e.fonte)}</p>` : ""}<p>${esc(e.texto || "")}</p>${e.voce ? `<p class="voce">e você? ${esc(e.voce)}</p>` : ""}</button>`; }).join("");
+}
+function buscar(v){ BUSCA = v; const el = $("#entradas"); if(el) el.innerHTML = entradasHTML(filtrarCaderno()); }
+function telaCaderno(){
+  let h = `<div class="f-dia"><h2>Caderno</h2><span>${S.caderno.length} ${S.caderno.length === 1 ? "entrada" : "entradas"}</span></div>
+    <button class="bt" onclick="novoTrecho()">+ trecho</button>
+    <div class="chips">${[["todas","Todas"],["trecho","Trechos"],["nota","Notas"],["faltou","O que faltou"],["ensinei","Ensinei"]]
+      .map(([k, n]) => `<button class="chip ${FILTRO === k ? "on" : ""}" onclick="FILTRO='${k}';render()">${n}</button>`).join("")}</div>
+    ${S.assuntos.length ? `<div class="chips"><button class="chip ${!FASS ? "on" : ""}" onclick="FASS='';render()">Todos os assuntos</button>${S.assuntos.map(a => `<button class="chip ${FASS === a.id ? "on" : ""}" onclick="FASS='${a.id}';render()">${esc(a.nome)}</button>`).join("")}</div>` : ""}
+    ${S.caderno.length > 4 ? `<input type="search" aria-label="Buscar no Caderno" placeholder="buscar uma palavra" value="${esc(BUSCA)}" oninput="buscar(this.value)" style="margin:0 0 10px">` : ""}
+    <div id="entradas">${entradasHTML(filtrarCaderno())}</div>`;
+  if(S.problemas.length) h += `<h2 class="sub">Problemas meus</h2>${S.problemas.map(r => `<div class="cartao"><p style="margin:0">${esc(r.texto)}</p>${r.solucao ? `<p class="discreto peq" style="margin:4px 0 0">Solução: ${esc(r.solucao)}</p>` : ""}<p class="discreto peq" style="margin:4px 0 0">${dataBr(r.data)}${r.virouCarta ? " · virou carta" : ""}</p></div>`).join("")}`;
+  if(S.passados.length) h += `<h2 class="sub">Passado adiante</h2>${S.passados.map(p => `<div class="cartao"><p style="margin:0">${esc(p.oque)}</p><p class="discreto peq" style="margin:4px 0 0">a ${esc(p.quem || "…")} · ${dataBr(p.data)}</p></div>`).join("")}`;
+  return h;
+}
+function novoTrecho(){
+  const at = assuntosAtivos();
+  fFicha({c:"var(--e-porta)", icone:ICO.porta, kicker:"Caderno", titulo:"Um trecho", classeFechar:"bt sec",
+    corpo:`<label for="ntF">Fonte</label><input type="text" id="ntF" placeholder="Sêneca, Cartas 2">
+      <label for="ntT">O trecho, como está</label><textarea id="ntT"></textarea>
+      <label for="ntV">E você?</label><input type="text" id="ntV" placeholder="uma linha sua: concorda, duvida, onde já viu isso">
+      ${at.length ? `<label for="ntA">Assunto</label><select id="ntA"><option value="">nenhum</option>${at.map(a => `<option value="${a.id}" ${S.assuntoAtual === a.id ? "selected" : ""}>${esc(a.nome)}</option>`).join("")}</select>` : ""}
+      <p class="erro" id="ntErro"></p>`,
+    botoes:`<button class="bt" onclick="guardarTrecho()">Anotar</button>`});
+}
+function guardarTrecho(){
+  const t = $("#ntT").value.trim(), v = $("#ntV").value.trim();
+  if(!t){ $("#ntErro").textContent = "Copie o trecho."; return; }
+  if(!v){ $("#ntErro").textContent = "Escreva ao menos uma palavra sua em \"e você?\"."; return; }
+  S.caderno.unshift({id:novoId(), data:new Date().toISOString(), tipo:"trecho", fonte:$("#ntF").value.trim(), texto:t, voce:v, assunto:$("#ntA") ? $("#ntA").value : ""});
+  save(); fFechar(); render(); toast("Anotado no Caderno.");
+}
+function fichaEntrada(id){
+  const e = S.caderno.find(x => x.id === id); if(!e) return;
+  const c = e.carta && cartaPorId(e.carta);
+  fFicha({c:"var(--e-lb)", icone:ICO.lb, kicker:(TIPOS[e.tipo] || "Nota") + " · " + dataBr(e.data), titulo:c ? c.nome : (e.fonte || "Caderno"), classeFechar:"bt sec",
+    corpo:`${e.fonte ? `<p class="discreto">${esc(e.fonte)}</p>` : ""}<p style="white-space:pre-wrap">${esc(e.texto || "")}</p>${e.voce ? `<div class="ff-nota"><b>E você?</b>${esc(e.voce)}</div>` : ""}
+      ${e.assunto ? `<p class="discreto peq">Assunto: ${esc(assuntoNome(e.assunto))}</p>` : ""}
+      <div class="etq" style="margin-top:10px">Voltar a isto</div><div class="chips">${[1,3,7].map(d => `<button class="chip" onclick="voltaDeEntrada('${e.id}',${d})">${voltaTxt(d)}</button>`).join("")}</div>`,
+    botoes:`<button class="lnk" onclick="apagarEntrada('${e.id}')">apagar</button>${c && cartaAberta(c) ? `<button class="bt sec" onclick="fFechar();abrirCarta('${c.id}')">Refazer a carta</button>` : ""}`});
+}
+function voltaDeEntrada(id, d){ const e = S.caderno.find(x => x.id === id); marcarVolta(d, {carta:e.carta || null, assunto:e.assunto || null}); save(); fFechar(); render(); toast(`Volta marcada para ${voltaTxt(d)}.`); }
+function apagarEntrada(id){ if(!confirm("Apagar esta entrada do Caderno?")) return; S.caderno = S.caderno.filter(x => x.id !== id); save(); fFechar(); render(); toast("Apagada."); }
+
+/* ================= ESTANTE ================= */
+function telaEstante(){
+  const usos = id => DADOS.cartas.filter(c => c.texto === id).map(c => c.nome).concat(DADOS.travei.filter(t => t.texto === id).map(t => "Travei: " + t.nome));
+  return `<div class="f-dia"><h2>Estante</h2><span>${DADOS.textos.length} textos</span></div>
+    <p class="discreto peq">Tradução própria. Toque num texto para ver o original. Só entram textos conferidos no original; a pesquisa moderna aparece nas cartas só como ideia, sem nome.</p>
+    ${DADOS.textos.map(t => { const u = usos(t.id);
+      return `<div class="cartao texto" onclick="this.classList.toggle('ver')"><div class="etq">${esc(t.ref)}</div><p style="margin:0">${esc(t.traducao)}</p>
+        <p class="orig">${esc(t.original)} <span class="peq">(${esc(t.lingua)})</span></p>
+        <p class="discreto peq" style="margin:6px 0 0">${u.length ? "Nas cartas: " + esc(u.join(", ")) : (t.id === DADOS.epigrafe ? "Na entrada do Claustro" : "")}</p></div>`; }).join("")}`;
+}
+
+/* ================= AJUSTES ================= */
+let INSTALAR = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALAR = e; });
+function telaAjustes(){
+  const a = S.ajustes, comEsc = GAL.escadas.filter(e => e.degraus), cx = S.caixas;
+  const ch = (chave, ops) => `<div class="chips">${ops.map(([k, n]) => `<button class="chip ${a[chave] === k ? "on" : ""}" onclick="S.ajustes.${chave}=${typeof k === "number" ? k : `'${k}'`};save();render()">${n}</button>`).join("")}</div>`;
+  const ck = (chave, txt) => `<label class="marca"><input type="checkbox" ${a[chave] ? "checked" : ""} onchange="S.ajustes.${chave}=this.checked;save()"> ${txt}</label>`;
+  return `<h1 class="tit">Ajustes</h1>
+   <div class="cartao" style="cursor:pointer" onclick="fNoticias()"><div class="etq">Notícias</div><b>O que mudou em cada atualização <span class="fni-ponto"></span></b><p class="discreto peq fni-sub" style="margin:2px 0 0">${fNotiResumo()}</p></div>
+   <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://nelsonsntn.github.io/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></div>
+   <div class="cartao" style="cursor:pointer" onclick="comoUsar()"><div class="etq">Como usar</div><b>O Claustro em poucas linhas ›</b></div>
+   <div class="cartao" style="cursor:pointer" onclick="percurso()"><div class="etq">Seu percurso</div><b>${S.sessoes} ${S.sessoes === 1 ? "sessão" : "sessões"} · Porta ${portaFeitas()} de 7 ›</b></div>
+   <div class="cartao" style="cursor:pointer" onclick="instalar()"><div class="etq">Instalar</div><b>Pôr o Claustro na tela inicial ›</b><p class="discreto peq" style="margin:2px 0 0">Funciona sem internet. No iPhone, instalar protege o Caderno.</p></div>
+   <div class="cartao"><div class="etq">Assuntos</div>
+    ${S.assuntos.length ? S.assuntos.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0"><span${x.arquivado ? ' class="discreto"' : ""}>${esc(x.nome)}${x.arquivado ? " (arquivado)" : ""}</span><span style="flex:none"><button class="lnk peq" onclick="renomearAssunto('${x.id}')">renomear</button> · <button class="lnk peq" onclick="arquivarAssunto('${x.id}')">${x.arquivado ? "desarquivar" : "arquivar"}</button></span></div>`).join("") : `<p class="discreto peq" style="margin:0">Nenhum ainda.</p>`}
+    ${assuntosAtivos().length < 3 ? `<button class="bt sec" onclick="escolherAssunto()">+ assunto</button>` : ""}<p class="discreto peq" style="margin:6px 0 0">Arquivar não apaga as entradas do Caderno.</p></div>
+   <div class="cartao"><div class="etq">Caixas de cartões</div>
+    ${cx.ligadas ? `<p style="margin:0 0 6px">${cx.int.map((d, k) => `Caixa ${k + 1}: ${d === 1 ? "todo dia" : "a cada " + d + " dias"}`).join(" · ")}</p>
+      <div class="chips"><button class="chip ${cx.n === 3 ? "on" : ""}" onclick="ligarCaixas(3);save();render()">3 caixas</button><button class="chip ${cx.n === 5 ? "on" : ""}" onclick="ligarCaixas(5);save();render()">5 caixas</button></div>
+      <button class="lnk peq" onclick="ajustarIntervalos()">ajustar os intervalos</button> · <button class="lnk peq" onclick="desligarCaixas()">desligar</button>`
+      : `<p class="discreto peq" style="margin:0">Desligadas. A carta "Os primeiros cartões" (Lembrar, degrau Repetir) liga as caixas.</p><button class="bt sec" onclick="ligarCaixas(3);save();render()">Ligar agora</button>`}</div>
+   <div class="cartao">
+    <label>Duração padrão da cela</label>${ch("dur", [[15,"15 min"],[30,"30 min"],[50,"50 min"]])}
+    <label>Pausa no fim da cela</label>${ch("pausa", [[3,"3 min"],[5,"5 min"],[10,"10 min"]])}
+    ${ck("som", "Sino no fim dos cronômetros")}
+    ${ck("voz", "Voz do celular (ouvir os passos)")}
+    ${ck("acesa", "Tela acesa durante as cartas")}
+    <label>Escada da semana</label><select onchange="S.ajustes.semana=this.value||null;save()"><option value="">nenhuma</option>${comEsc.map(e => `<option value="${e.id}" ${a.semana === e.id ? "selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
+    <label>Letra</label>${ch("letra", [["normal","Normal"],["grande","Grande"]])}
+    <label>Aparência</label>${ch("tema", [["auto","Automática"],["light","Clara"],["dark","Escura"]])}
+   </div>
+   <div class="cartao"><div class="etq">Guardar uma cópia</div>
+    <p class="discreto peq" style="margin:0 0 6px">${S.exportado ? "Última cópia: " + dataBr(S.exportado) + "." : "Nenhuma cópia feita ainda."} Tudo fica só neste aparelho.</p>
+    <button class="bt sec" onclick="exportar()">Exportar</button>
+    <button class="bt sec" onclick="document.getElementById('imp').click()">Importar</button>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
+    <div style="margin-top:12px"><button class="lnk" onclick="apagarTudo()">apagar tudo</button></div></div>
+   <div class="cartao" style="cursor:pointer" onclick="irAba('ajuda')"><div class="etq">Ajuda</div><b>Contatos de apoio ›</b><p class="discreto peq" style="margin:2px 0 0">Para quando a angústia pesa mais que o estudo.</p></div>
+   <div class="cartao" style="cursor:pointer" onclick="irAba('estante')"><div class="etq">Sobre as fontes</div><p class="peq" style="margin:0">Os textos da Estante são trechos curtos em domínio público, conferidos no original e com tradução própria. A pesquisa moderna sobre a memória entra nas cartas só como ideia, em paráfrase. ›</p></div>
+   <p class="discreto peq">Claustro · artes liberais · versão de teste (Porta, Travei e escada Lembrar).</p>`;
+}
+function telaAjuda(){
+  return `<button class="lnk" onclick="irAba('ajustes')">← ajustes</button><h1 class="tit">Ajuda</h1>
+    <p class="discreto">Se a angústia estiver pesando mais que o estudo, fale com alguém. Estes contatos são gratuitos.</p>` +
+    AJUDA.map(x => `<div class="cartao"><b>${esc(x.nome)}</b><p>${esc(x.contato)}</p><p class="discreto peq" style="margin:0">${esc(x.quando)}${x.conf ? ` · conferido em ${dataBr(x.conf)}` : ""}</p></div>`).join("");
+}
+function desligarCaixas(){ if(confirm("Desligar as caixas? Os cartões de papel continuam com você.")){ S.caixas.ligadas = false; save(); render(); } }
+function renomearAssunto(id){ const x = S.assuntos.find(a => a.id === id); const n = prompt("Novo nome do assunto:", x.nome); if(n && n.trim()){ x.nome = n.trim(); save(); render(); } }
+function arquivarAssunto(id){
+  const x = S.assuntos.find(a => a.id === id);
+  if(x.arquivado && assuntosAtivos().length >= 3){ toast("Já há 3 assuntos ativos."); return; }
+  x.arquivado = !x.arquivado; if(x.arquivado && S.assuntoAtual === id) S.assuntoAtual = null; save(); render();
+}
+function ajustarIntervalos(){
+  const cx = S.caixas;
+  fFicha({c:"var(--e-lb)", icone:ICO.lb, kicker:"Caixas", titulo:"Intervalos", classeFechar:"bt sec",
+    corpo:`<p class="discreto">De quantos em quantos dias revisar cada caixa.</p>${cx.int.map((d, k) => `<label for="iv${k}">Caixa ${k + 1}</label><input type="text" inputmode="numeric" id="iv${k}" value="${d}">`).join("")}<p class="erro" id="ivErro"></p>`,
+    botoes:`<button class="bt" onclick="guardarIntervalos()">Guardar</button>`});
+}
+function guardarIntervalos(){
+  const v = S.caixas.int.map((d, k) => parseInt($("#iv" + k).value, 10));
+  if(v.some(x => !(x >= 1 && x <= 90))){ $("#ivErro").textContent = "Use números de 1 a 90."; return; }
+  S.caixas.int = v; save(); fFechar(); render(); toast("Intervalos guardados.");
+}
+function comoUsar(){
+  fFicha({c:"var(--e-lb)", icone:ICO.porta, kicker:"Como usar", titulo:"O Claustro", classeFechar:"bt sec", corpo:
+    `<p>Um claustro de estudo, laico, aberto aos poucos. A primeira galeria acesa é a do <b>Estudo</b>: aprender a estudar.</p>
+     <p><b>O trabalho é no papel e no seu material.</b> O celular diz o que fazer, marca o tempo e guarda a linha no Caderno.</p>
+     <p><b>Pátio:</b> o que vence hoje (voltas e caixas), a cela sugerida, a cela livre e o Travei. <b>Galerias:</b> a Porta e as escadas. <b>Caderno:</b> os seus trechos e notas. <b>Estante:</b> os textos.</p>
+     <p><b>Escadas</b> têm 5 degraus (Ver, Repetir, Firmar, Variar, Inventar) e 3 frentes (Antiga, Ciência, Própria). Um degrau abre com 2 cartas do anterior e a prova, que você mesmo confere: entendi? guardei? sei dizer do meu jeito? Ou com "já sei fazer".</p>
+     <p><b>Voltas:</b> no fim de uma carta, marque quando voltar ao assunto (1, 3 ou 7 dias). No dia, ela aparece no Pátio. <b>Caixas:</b> os cartões são de papel; o app só diz quais caixas revisar hoje.</p>
+     <p><b>Travei:</b> para quando o estudo empaca. Cinco saídas curtas.</p>
+     <p>Sem pontos, sem medalhas, sem sequência para perder. Atraso não pesa. O contador de sessões só soma. Nada sai do aparelho.</p>`});
+}
+function percurso(){
+  const deg = [1,2,3,4,5].filter(n => aberto(ESCADA, n)).length;
+  fFicha({c:"var(--e-lb)", icone:ICO.lb, kicker:"Seu percurso", titulo:`${S.sessoes} ${S.sessoes === 1 ? "sessão" : "sessões"}`, classeFechar:"bt sec", corpo:
+    `<p>Porta: ${portaFeitas()} de 7.<br>Lembrar: ${deg} de 5 degraus abertos.<br>Cartas diferentes feitas: ${Object.keys(S.feitas).filter(k => S.feitas[k]).length}.<br>Provas completas: ${Object.keys(S.provas).length}.<br>Entradas no Caderno: ${S.caderno.length}.<br>Voltas feitas: ${S.voltas.filter(v => v.feita).length}.<br>Passado adiante: ${S.passados.length}.</p>
+     <p class="discreto peq">${S.exportado ? "Última cópia exportada em " + dataBr(S.exportado) + "." : "Você ainda não exportou uma cópia. Vale fazer de vez em quando (Ajustes)."}</p>`});
+}
+function instalar(){
+  if(INSTALAR){ INSTALAR.prompt(); INSTALAR = null; return; }
+  fFicha({c:"var(--e-lb)", icone:ICO.porta, kicker:"Instalar", titulo:"Na tela inicial", classeFechar:"bt sec", corpo:
+    `<p><b>Android (Chrome):</b> menu ⋮ → <i>Instalar app</i> ou <i>Adicionar à tela inicial</i>.</p>
+     <p><b>iPhone (Safari):</b> botão Compartilhar → <i>Adicionar à Tela de Início</i>.</p>
+     <p class="discreto peq">No iPhone, o Safari pode apagar os dados de um site que fica dias sem uso. Instalado, o Claustro fica protegido. Exporte uma cópia de vez em quando.</p>`});
+}
+function exportar(){
+  S.exportado = hoje(); save();
+  baixar(`claustro-${hoje()}.json`, JSON.stringify({app:"claustro", v:1, data:new Date().toISOString(), dados:S}));
+  render();
+}
+function importar(inp){
+  const f = inp.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => {
+    let o; try{ o = JSON.parse(r.result); }catch(e){ toast("Arquivo inválido."); return; }
+    const d = o && o.app === "claustro" ? o.dados : null; if(!d){ toast("Este arquivo não é do Claustro."); return; }
+    if(!confirm("Juntar o Caderno e o percurso do arquivo com os deste aparelho?")) return;
+    juntarDados(d); save(); render(); toast("Importado.");
+  };
+  r.readAsText(f); inp.value = "";
+}
+function juntarDados(d){
+  const junta = (a, b, k = "id") => a.concat((b || []).filter(x => !a.some(y => y[k] === x[k])));
+  S.caderno = junta(S.caderno, d.caderno).sort((a, b) => b.data.localeCompare(a.data));
+  S.registros = junta(S.registros, d.registros); S.voltas = junta(S.voltas, d.voltas); S.andamento = junta(S.andamento, d.andamento);
+  S.assuntos = junta(S.assuntos, d.assuntos); S.proprias = junta(S.proprias, d.proprias);
+  S.problemas = junta(S.problemas, d.problemas, "texto"); S.passados = junta(S.passados, d.passados, "oque");
+  for(const [k, v] of Object.entries(d.feitas || {})) S.feitas[k] = Math.max(S.feitas[k] || 0, v);
+  Object.assign(S.provas, d.provas || {});
+  S.jaSei = [...new Set(S.jaSei.concat(d.jaSei || []))];
+  if(d.caixas && d.caixas.ligadas && !S.caixas.ligadas) S.caixas = d.caixas;
+  S.sessoes = Math.max(S.sessoes, d.sessoes || 0); S.boas = true;
+}
+function apagarTudo(){
+  if(!(confirm("Apagar o Caderno, as voltas e o percurso do Claustro neste aparelho?") && confirm("Isso não pode ser desfeito. Apagar?"))) return;
+  S = VAZIO(); save(); render();
+}
+
+/* ================= CARTA EM TELA CHEIA ================= */
+let F = null;
+function mostrarFlow(on){ $("#flow").classList.toggle("on", on); document.body.style.overflow = on ? "hidden" : ""; }
+function novoF(c, telas, extra = {}){
+  return Object.assign({c, dur:S.ajustes.dur, telas, i:0, assunto:assuntoNome(S.assuntoAtual) ? S.assuntoAtual : null,
+    d:{lista:[], voltas:new Set((c.exige || []).map(String))}}, extra);
+}
+function abrirF(){ mostrarFlow(true); acender(); desenharFlow(); }
+function abrirCarta(id){
+  const c = cartaPorId(id); if(!c) return;
+  if(!cartaAberta(c) || emAndamento(c.id)){ fichaCarta(id); return; }
+  pararRun(); F = novoF(c, montarTelas(c)); abrirF();
+}
+function montarTelas(c){
+  const t = [{t:"material"}];
+  const ps = c.passos || [];
+  const celaPos = c.cela ? ps.findIndex(p => /\bcela\b/i.test(p)) : -1;
+  ps.forEach((p, i) => { t.push({t:"passo", i}); if(c.cela && i === celaPos) t.push({t:"cela"}); });
+  if(c.cela && celaPos < 0) t.push({t:"cela"});
+  if(c.criaAssunto) t.push({t:"criaAssunto"});
+  if(c.trecho) t.push({t:"trecho"});
+  if(c.caixas) t.push({t:"caixas"});
+  if(c.faltou) t.push({t:"faltou"});
+  if(c.conferir && !c.andamento) t.push({t:"conferir"});
+  if(c.adiante) t.push({t:"adiante"});
+  if(c.problema) t.push({t:"problema"});
+  if(c.olhar) t.push({t:"olhar"});
+  t.push({t:"anotar"});
+  return t;
+}
+function fecharFlow(){ pararRun(); apagar(); mostrarFlow(false); F = null; render(); }
+function sairFlow(){
+  if(F && F.i > 0 && F.telas[F.i].t !== "fim" && !confirm("Sair desta carta? O que foi feito nela não será anotado.")) return;
+  fecharFlow();
+}
+function ir(delta){ colher(); pararRun(); F.i = Math.max(0, Math.min(F.telas.length - 1, F.i + delta)); desenharFlow(); }
+/* guarda o que está escrito na tela antes de trocar de tela */
+function colher(){
+  if(!F) return;
+  for(const k of ["olhar","nota","faltou","trF","trT","trV","aoque","aquem","prob","sol","asN","asP"]){
+    const el = document.getElementById(k); if(el) F.d[k] = el.value.trim();
+  }
+}
+function semAssunto(){ return F.c.assunto && assuntosAtivos().length && !F.assunto; }
+function marcaVolta(d){ colher(); F.d.voltas.has(d) ? F.d.voltas.delete(d) : F.d.voltas.add(d); desenharFlow(); }
+function desenharFlow(){
+  const c = F.c, tela = F.telas[F.i];
+  let corpo = "", pe = "";
+  const kick = `<div class="kicker">${esc(F.kicker || rotuloCarta(c))}</div>`;
+  const seguir = (txt = "Seguir") => `<button class="bt" onclick="ir(1)">${txt}</button>`;
+  const voltar = F.i > 0 && tela.t !== "fim" ? `<button class="bt sec" onclick="ir(-1)">Voltar</button>` : "<span></span>";
+  switch(tela.t){
+    case "material": {
+      const at = assuntosAtivos();
+      corpo = `${kick}<h1 class="tit">${esc(c.nome)}</h1>
+        ${c.material ? `<div class="cartao"><div class="etq">Material</div>${esc(c.material)}</div>` : ""}
+        ${c.assunto ? `<div class="etq">Seu assunto</div>${at.length ? `<div class="chips">${at.map(a => `<button class="chip ${F.assunto === a.id ? "on" : ""}" onclick="F.assunto='${a.id}';S.assuntoAtual='${a.id}';save();desenharFlow()">${esc(a.nome)}</button>`).join("")}</div>` : ""}
+          <button class="lnk peq" onclick="escolherAssunto('flow')">${at.length ? "+ outro assunto" : "+ escrever o seu assunto"}</button>
+          ${!at.length ? `<p class="discreto peq">Esta carta trabalha sobre algo que você está estudando de verdade. Pode seguir sem, se preferir.</p>` : ""}` : ""}
+        ${(c.cela === "dur" || c.tempo) ? `<div class="etq" style="margin-top:10px">Duração</div><div class="durs">${[15,30,50].map(d => `<button class="chip ${F.dur === d ? "on" : ""}" onclick="F.dur=${d};desenharFlow()">${d} min</button>`).join("")}</div>
+          ${F.dur > 15 && c.tempo ? `<p class="discreto">${esc(c.tempo)}</p>` : ""}` : ""}
+        ${c.tipo === "prova" ? `<p class="discreto">Prova. ${c.andamento ? "Ela dura mais de um dia: o Pátio mostra o que fazer em cada dia, e no fim você mesmo confere numa lista." : "No fim, você mesmo confere numa lista. Com tudo marcado, o degrau seguinte abre."}</p>` : ""}
+        <p class="erro" id="matErro"></p>`;
+      pe = `<span></span><button class="bt" onclick="if(semAssunto()){document.getElementById('matErro').textContent='Escolha um assunto.';return}ir(1)">${c.material ? "Tenho tudo" : "Começar"}</button>`; break; }
+    case "passo": {
+      const i = tela.i, tot = c.passos.length, tm = c.timers && c.timers[String(i + 1)];
+      corpo = `${kick}${i === 0 && c.passosIntro ? `<p class="discreto">${esc(c.passosIntro)}:</p>` : ""}
+        <div class="fl-pos">passo ${i + 1} de ${tot}</div><p class="passo">${esc(c.passos[i])}</p>
+        ${tm ? `<div class="run escrever"><div class="run-num" id="runNum">${fmt(tm)}</div><div class="run-bts" id="runBts"><button class="bt" onclick="rodar(${tm})">Contar ${minTxt(tm)}</button></div></div>` : ""}
+        ${S.ajustes.voz && S.ajustes.som ? `<button class="lnk peq" onclick="falar(F.c.passos[${i}])">ouvir este passo</button>` : ""}`;
+      pe = `${voltar}${seguir("Feito")}`; break; }
+    case "cela": {
+      const min = c.cela === "dur" ? F.dur : c.cela;
+      corpo = `${kick}<h1 class="tit">Cela de ${min} minutos</h1>
+        <p class="discreto">A tela fica escura e quieta; o tempo some depois de 10 segundos (toque para ver). Um sino marca o fim. Não bloqueie o celular: deixe-o com a tela virada para baixo.</p>
+        <div class="run cela" onclick="mostrarTempo()"><div class="run-rot" id="runRot"></div><div class="run-num" id="runNum">${fmt(min * 60)}</div><div class="run-sub" id="runSub"></div>
+        <div class="run-bts" id="runBts"><button class="bt" onclick="event.stopPropagation();rodar(${min * 60},{cela:true})">Começar a cela</button></div></div>`;
+      pe = `${voltar}${seguir()}`; break; }
+    case "pausa": {
+      const min = tela.min || S.ajustes.pausa;
+      corpo = `${kick}<h1 class="tit">Pausa</h1><p class="passo">Levante, olhe longe, beba água.</p>
+        <div class="run"><div class="run-num" id="runNum">${fmt(min * 60)}</div><div class="run-bts" id="runBts"><button class="bt" onclick="rodar(${min * 60},{suave:true})">Contar ${min} min</button></div></div>`;
+      pe = `${voltar}${seguir(tela.ultima ? "Seguir" : "Pular a pausa")}`; break; }
+    case "recordar": {
+      const min = tela.min || 5, fase = F.d.fase || "fechar", an = F.assunto && assuntoNome(F.assunto);
+      corpo = `${kick}<h1 class="tit">${esc(tela.titulo || "Lembrar sem olhar")}</h1>` + (fase === "fechar"
+        ? `<div class="run"><div class="run-rot">Feche o material e vire o papel.</div><div class="run-sub">Depois, escreva tudo o que lembrar${an ? " de " + esc(an) : ""}, do jeito que vier.</div>
+            <div class="run-bts" style="margin-top:12px"><button class="bt" onclick="escrever(${min})">Fechei. Escrever ${min} min</button></div></div>`
+        : fase === "escrever"
+        ? `<div class="run escrever"><div class="run-rot">Escreva tudo o que lembra.</div><div class="run-num" id="runNum">${fmt(min * 60)}</div><div class="run-bts" id="runBts"></div>
+            <button class="lnk peq" style="color:#aaa598" onclick="pararRun();F.d.fase='conferir';desenharFlow()">terminei antes</button></div>`
+        : `<div class="run conferir"><div class="run-rot">Abra o material e confira.</div><div class="run-sub">Com outra cor, acrescente o que faltou.</div></div>`);
+      pe = `${voltar}${fase === "conferir" ? seguir() : "<span></span>"}`; break; }
+    case "criaAssunto":
+      corpo = `${kick}<h1 class="tit">O seu assunto</h1><p class="discreto">Registre o que você vai estudar. Dá para ter até 3; trocar não apaga nada.</p>
+        <label for="asN">Assunto</label><input type="text" id="asN" maxlength="60" value="${esc(F.d.asN || "")}" placeholder="Inglês: verbos irregulares">
+        <label for="asP">Para quê?</label><input type="text" id="asP" maxlength="80" value="${esc(F.d.asP || "")}" placeholder="ler livros no original">
+        ${assuntosAtivos().length >= 3 ? `<p class="discreto peq">Você já tem 3 assuntos ativos; arquive um no ⚙ para registrar outro.</p>` : ""}
+        <p class="erro" id="asErro"></p>`;
+      pe = `${voltar}<button class="bt" onclick="colher();if(!F.d.asN&&!assuntosAtivos().length){document.getElementById('asErro').textContent='Escreva o assunto.';return}ir(1)">Seguir</button>`; break;
+    case "trecho":
+      corpo = `${kick}<h1 class="tit">Uma coisa só</h1>
+        <label for="trF">Fonte</label><input type="text" id="trF" value="${esc(F.d.trF || "")}" placeholder="o livro, o capítulo, a aula">
+        <label for="trT">O trecho, como está</label><textarea id="trT">${esc(F.d.trT || "")}</textarea>
+        <label for="trV">E você?</label><input type="text" id="trV" value="${esc(F.d.trV || "")}" placeholder="uma linha sua">
+        <p class="erro" id="trErro"></p>`;
+      pe = `${voltar}<button class="bt" onclick="checarTrecho()">Seguir</button>`; break;
+    case "caixas": {
+      const cx = S.caixas, n = F.d.ncx || 3;
+      corpo = c.caixas === "liga"
+        ? `${kick}<h1 class="tit">As caixas</h1><p>Quantas divisórias tem a sua caixa?</p>
+          <div class="chips"><button class="chip ${n === 3 ? "on" : ""}" onclick="F.d.ncx=3;desenharFlow()">3 caixas</button><button class="chip ${n === 5 ? "on" : ""}" onclick="F.d.ncx=5;desenharFlow()">5 caixas</button></div>
+          <p class="discreto">${n === 3 ? "Caixa 1 todo dia, caixa 2 a cada 3 dias, caixa 3 uma vez por semana." : "Caixas a cada 1, 2, 4, 8 e 16 dias."}</p>
+          <label class="marca"><input type="checkbox" ${F.d.rev1 !== false ? "checked" : ""} onchange="F.d.rev1=this.checked"> Revisei a caixa 1 hoje</label>
+          <p class="discreto peq">Ao terminar, o Pátio passa a dizer quais caixas revisar a cada dia. O app não conta cartões.</p>`
+        : `${kick}<h1 class="tit">Os intervalos</h1><p>${cx.ligadas ? "Hoje: " + cx.int.map((d, k) => `caixa ${k + 1} a cada ${d} ${d === 1 ? "dia" : "dias"}`).join(", ") + "." : "As caixas ainda estão desligadas."}</p>
+          <p class="discreto">Se o seu plano pede outros intervalos, ajuste no ⚙, em Caixas de cartões.</p>`;
+      pe = `${voltar}${seguir()}`; break; }
+    case "faltou":
+      corpo = `${kick}<h1 class="tit">O que faltou</h1><p class="discreto">Depois de conferir: o que não veio à memória? Vai para o Caderno. Sem nota.</p>
+        <textarea id="faltou" placeholder="as datas; o terceiro argumento">${esc(F.d.faltou || "")}</textarea>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "conferir":
+      corpo = `${kick}<h1 class="tit">Conferir</h1><p class="passo">Marque só o que é verdade.</p>
+        ${c.conferir.map((x, i) => `<label class="marca"><input type="checkbox" ${F.d.lista[i] ? "checked" : ""} onchange="F.d.lista[${i}]=this.checked"> ${esc(x)}</label>`).join("")}
+        <p class="discreto peq">Ninguém mais vê esta lista. As três primeiras perguntas vêm de Hugo de São Vítor e de Sêneca: entender, guardar e fazer seu.</p>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "adiante":
+      corpo = `${kick}<h1 class="tit">Passar adiante</h1><label for="aoque">O que ensinei</label><input type="text" id="aoque" value="${esc(F.d.aoque || "")}" placeholder="as caixas de cartões">
+        <label for="aquem">A quem (só as iniciais)</label><input type="text" id="aquem" value="${esc(F.d.aquem || "")}" placeholder="M. S." maxlength="12">
+        <p class="discreto peq">Fica só aqui. Ninguém é avisado.</p>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "problema":
+      corpo = `${kick}<h1 class="tit">Problema meu</h1><label for="prob">O esquecimento, numa frase</label>
+        <input type="text" id="prob" value="${esc(F.d.prob || "")}" placeholder="esqueço o nome das pessoas">
+        <label for="sol">A solução que vou tentar</label><input type="text" id="sol" value="${esc(F.d.sol || "")}" placeholder="repetir o nome e ligar a uma imagem">
+        <label class="marca"><input type="checkbox" ${F.d.virar ? "checked" : ""} onchange="F.d.virar=this.checked"> Virar carta minha na escada</label>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "olhar":
+      corpo = `${kick}<h1 class="tit">Olhar</h1><p class="passo">${esc(c.olhar)}</p><textarea id="olhar" placeholder="uma frase basta (opcional)">${esc(F.d.olhar || "")}</textarea>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "anotar": {
+      const base = (c.voltas && c.voltas.length ? c.voltas : [1, 3, 7]).map(String);
+      const opc = [...new Set(base.concat(["1","3","7"]))].sort((a, b) => +a - +b);
+      corpo = `${kick}<h1 class="tit">Anotar no Caderno</h1>
+        <label for="nota">${esc(c.notaRot || "Uma linha (opcional)")}</label><textarea id="nota" placeholder="o que você notou">${esc(F.d.nota || "")}</textarea>
+        ${c.andamento ? `<div class="cartao" style="margin-top:14px"><div class="etq">Prova em andamento</div><p class="discreto peq" style="margin:0">${c.andamento.voltas ? "Voltas marcadas: " + c.andamento.voltas.map(voltaTxt).join(", ") + ". Cada uma aparece no Pátio no dia." : "Por " + c.andamento.dias + " dias, o Pátio acompanha a prova. No fim, você confere."}</p></div>`
+          : F.semVoltas ? "" : `<div class="etq" style="margin-top:14px">Voltar a isto?</div><div class="chips">${opc.map(d => `<button class="chip ${F.d.voltas.has(d) ? "on" : ""}" onclick="marcaVolta('${d}')">${voltaTxt(+d)}</button>`).join("")}</div>
+            <p class="discreto peq">${(c.exige || []).length ? "Esta carta pede a volta marcada." : "Opcional. No dia, a volta aparece no Pátio."}</p>`}`;
+      pe = `${voltar}<button class="bt" onclick="anotar()">Anotar</button>`; break; }
+    case "fim":
+      corpo = tela.html; pe = `<span></span><button class="bt" onclick="fecharFlow()">Voltar</button>`; break;
+  }
+  $("#flowIn").innerHTML = `<div class="fl-topo"><button class="lnk" onclick="sairFlow()">← sair</button>
+      ${tela.t !== "fim" && !F.semTravei ? `<button class="travei peq" style="margin:0" onclick="travei()">${fSvg(ICO.tv)} Travei</button>` : ""}</div>
+    <div class="fl-corpo">${corpo}</div><div class="fl-pe">${pe}</div>`;
+  $("#flow").scrollTop = 0;
+}
+function checarTrecho(){
+  colher(); const er = document.getElementById("trErro");
+  if(!F.d.trT){ er.textContent = "Copie o trecho."; return; }
+  if(!F.d.trV){ er.textContent = "Escreva ao menos uma palavra sua em \"e você?\"."; return; }
+  ir(1);
+}
+function escrever(min){ F.d.fase = "escrever"; desenharFlow(); rodar(min * 60, {fim:() => { F.d.fase = "conferir"; desenharFlow(); }}); }
+const nAbertos = e => e && ESC[e] && ESC[e].degraus ? [1,2,3,4,5].filter(n => aberto(e, n)).length : 0;
+function anotar(){
+  colher();
+  if(F.fechar) return fecharProvaFim();
+  if(F.volta) return voltaFim();
+  if(F.livre) return livreFim();
+  const c = F.c, agora = new Date().toISOString();
+  const antes = nAbertos(c.escada), portaAntes = portaOk();
+  const completa = c.conferir && !c.andamento ? c.conferir.every((x, i) => F.d.lista[i]) : true;
+  if(c.criaAssunto && F.d.asN && assuntosAtivos().length < 3){ const a = {id:novoId(), nome:F.d.asN, praque:F.d.asP || "", criado:hoje()}; S.assuntos.push(a); S.assuntoAtual = a.id; F.assunto = a.id; }
+  const as = F.assunto || null;
+  S.registros.unshift({id:novoId(), data:agora, carta:c.id, assunto:as, dur:F.dur, olhar:F.d.olhar || "", lista:c.conferir && !c.andamento ? c.conferir.map((x, i) => !!F.d.lista[i]) : null});
+  /* Caderno */
+  const tipoNota = c.caderno === "ensinei" ? "ensinei" : "nota";
+  if(c.trecho && F.d.trT) S.caderno.unshift({id:novoId(), data:agora, tipo:"trecho", carta:c.id, assunto:as, fonte:F.d.trF || "", texto:F.d.trT, voce:F.d.trV});
+  if(F.d.faltou) S.caderno.unshift({id:novoId(), data:agora, tipo:"faltou", carta:c.id, assunto:as, texto:F.d.faltou});
+  if(F.d.nota) S.caderno.unshift({id:novoId(), data:agora, tipo:tipoNota, carta:c.id, assunto:as, texto:F.d.nota});
+  if(c.adiante && (F.d.aoque || F.d.aquem)){ S.passados.unshift({oque:F.d.aoque || c.nome, quem:F.d.aquem, data:hoje()});
+    S.caderno.unshift({id:novoId(), data:agora, tipo:"ensinei", carta:c.id, assunto:as, texto:(F.d.aoque || c.nome) + (F.d.aquem ? " · a " + F.d.aquem : "")}); }
+  if(c.problema && F.d.prob){ const r = {texto:F.d.prob, solucao:F.d.sol || "", data:hoje()};
+    if(F.d.virar){ const p = {id:"P-" + novoId(), tipo:"propria", escada:c.escada, nome:F.d.prob.length > 40 ? F.d.prob.slice(0, 38) + "…" : F.d.prob,
+      material:"Caderno, lápis.", passos:["Problema: " + F.d.prob, "Solução: " + (F.d.sol || "invente uma, com o que a escada ensinou") + ".", "Use por uma semana. Ajuste."], olhar:"A solução ainda funciona?", voltas:[7]};
+      S.proprias.push(p); r.virouCarta = p.id; }
+    S.problemas.unshift(r); }
+  if(c.caixas === "liga"){ ligarCaixas(F.d.ncx || 3); if(F.d.rev1 === false) S.caixas.ult[0] = null; }
+  /* voltas, ou prova em andamento */
+  let andTxt = "";
+  if(c.andamento){
+    const a = {id:novoId(), carta:c.id, desde:hoje(), assunto:as};
+    if(c.andamento.voltas){ a.voltas = c.andamento.voltas.map(d => marcarVolta(d, {carta:c.id, assunto:as, prova:a.id}).id); andTxt = "Voltas marcadas: " + c.andamento.voltas.map(voltaTxt).join(", ") + "."; }
+    else { a.dias = c.andamento.dias; andTxt = `Por ${a.dias} dias, o Pátio acompanha a prova. No ${a.dias}º dia, você confere.`; }
+    S.andamento.push(a);
+  } else for(const d of F.d.voltas) marcarVolta(+d, {carta:c.id, assunto:as});
+  S.sessoes++;
+  if(!c.andamento){ S.feitas[c.id] = (S.feitas[c.id] || 0) + 1; if(c.tipo === "prova" && completa) S.provas[c.id] = true; }
+  if(c.escada){ S.ultima = c.escada; if(c.frente) S.ultFrente = c.frente; }
+  save();
+  const depois = nAbertos(c.escada);
+  let html = `<h1 class="tit" style="margin-top:30px">Feito.</h1><p class="passo" style="margin-top:0">Anotado no Caderno.</p>`;
+  if(andTxt) html += `<p><b>Prova em andamento.</b> ${esc(andTxt)}</p>`;
+  else if(F.d.voltas.size) html += `<p class="discreto">Volta marcada para ${[...F.d.voltas].sort((a, b) => a - b).map(d => voltaTxt(+d)).join(" e ")}.</p>`;
+  if(c.tipo === "prova" && !c.andamento) html += completa ? (depois > antes ? `<p><b>Degrau ${esc(DADOS.degraus[depois-1])} aberto.</b></p>` : `<p>Prova completa.</p>`) : `<p class="discreto">A lista ficou incompleta. Pode refazer quando quiser.</p>`;
+  if(!portaAntes && portaOk()) html += `<p><b>As escadas estão abertas.</b> O degrau Ver de Lembrar espera por você nas Galerias.</p>`;
+  if(c.caixas === "liga") html += `<p>As caixas estão ligadas. O Pátio vai dizer quais revisar a cada dia.</p>`;
+  if(c.id === ESCADA + "-5V" && completa) html += `<p>${esc(c.fecha || "Escada Lembrar percorrida.")}</p>`;
+  if(c.texto) html += textoHTML(c.texto);
+  html += pausaOferta();
+  fim(html);
+}
+function fim(html){ F.telas.push({t:"fim", html}); F.i = F.telas.length - 1; pararRun(); desenharFlow(); }
+function pausaOferta(){
+  return `<div class="cartao" style="margin-top:18px"><div class="etq">Pausa</div><p class="discreto peq" style="margin:0 0 8px">O engenho perde o fio com o trabalho sem medida.</p>
+    <button class="bt sec" style="margin:0" onclick="abrirPausa()">Pausa de ${S.ajustes.pausa} min</button></div>`;
+}
+function abrirPausa(min){
+  pararRun();
+  F = novoF({nome:"Pausa"}, [{t:"pausa", min:min || S.ajustes.pausa, ultima:true}, {t:"fim", html:`<h1 class="tit" style="margin-top:30px">Pausa feita.</h1>`}], {kicker:"Pausa", semTravei:true});
+  abrirF();
+}
+
+/* ---------- voltas (recordar) ---------- */
+function fazerVolta(id){
+  const v = S.voltas.find(x => x.id === id); if(!v) return;
+  const c = (v.carta && cartaPorId(v.carta)) || {nome:"Estudo"};
+  pararRun();
+  F = novoF({nome:c.nome, notaRot:"Uma linha (opcional)", voltas:v.prova ? [] : [3, 7]}, [{t:"recordar", min:5, titulo:"Volta: lembrar sem olhar"}, {t:"faltou"}, {t:"anotar"}],
+    {kicker:(v.prova ? "Prova · " : "Volta · ") + c.nome, volta:v.id, assunto:v.assunto, semVoltas:!!v.prova});
+  abrirF();
+}
+function voltaFim(){
+  const v = S.voltas.find(x => x.id === F.volta), agora = new Date().toISOString();
+  v.feita = Date.now();
+  if(F.d.faltou) S.caderno.unshift({id:novoId(), data:agora, tipo:"faltou", carta:v.carta, assunto:v.assunto, texto:F.d.faltou});
+  if(F.d.nota) S.caderno.unshift({id:novoId(), data:agora, tipo:"nota", carta:v.carta, assunto:v.assunto, texto:F.d.nota});
+  if(!v.prova) for(const d of F.d.voltas) marcarVolta(+d, {carta:v.carta, assunto:v.assunto});
+  S.sessoes++; save();
+  let html = `<h1 class="tit" style="margin-top:30px">Volta feita.</h1><p class="passo" style="margin-top:0">${F.d.faltou ? "O que faltou está no Caderno." : "Anotado."}</p>`;
+  if(v.prova){
+    const a = S.andamento.find(x => x.id === v.prova);
+    const falta = a ? a.voltas.filter(id => { const w = S.voltas.find(x => x.id === id); return w && !w.feita; }).length : 0;
+    if(a && !falta) html += `<p><b>As voltas da prova terminaram.</b></p><button class="bt" onclick="fecharProva('${a.id}')">Conferir a prova</button>`;
+    else if(a) html += `<p class="discreto">${falta > 1 ? `Faltam ${falta} voltas` : "Falta 1 volta"} desta prova.</p>`;
+  } else if(F.d.voltas.size) html += `<p class="discreto">Próxima volta: ${[...F.d.voltas].sort((a, b) => a - b).map(d => voltaTxt(+d)).join(" e ")}.</p>`;
+  html += textoHTML("hugo-3-11");
+  fim(html);
+}
+/* ---------- fechar uma prova em andamento ---------- */
+function fecharProva(aid){
+  const a = S.andamento.find(x => x.id === aid); if(!a) return;
+  const c = cartaPorId(a.carta);
+  pararRun();
+  F = novoF(Object.assign({}, c, {andamento:null, voltas:[], exige:[]}), [{t:"conferir"}, {t:"anotar"}], {kicker:"Prova · " + c.nome, fechar:aid, assunto:a.assunto});
+  abrirF();
+}
+function fecharProvaFim(){
+  const a = S.andamento.find(x => x.id === F.fechar), c = cartaPorId(a.carta);
+  const antes = nAbertos(c.escada), completa = c.conferir.every((x, i) => F.d.lista[i]);
+  a.fechada = hoje(); a.lista = c.conferir.map((x, i) => !!F.d.lista[i]);
+  S.registros.unshift({id:novoId(), data:new Date().toISOString(), carta:c.id, assunto:a.assunto, lista:a.lista});
+  if(F.d.nota) S.caderno.unshift({id:novoId(), data:new Date().toISOString(), tipo:"nota", carta:c.id, assunto:a.assunto, texto:F.d.nota});
+  S.feitas[c.id] = (S.feitas[c.id] || 0) + 1; if(completa) S.provas[c.id] = true;
+  for(const d of F.d.voltas) marcarVolta(+d, {carta:c.id, assunto:a.assunto});
+  S.ultima = c.escada; S.sessoes++; save();
+  const depois = nAbertos(c.escada);
+  let html = `<h1 class="tit" style="margin-top:30px">Prova conferida.</h1>`;
+  html += completa ? (depois > antes ? `<p><b>Degrau ${esc(DADOS.degraus[depois-1])} aberto.</b></p>` : `<p>Prova completa.</p>`) : `<p class="discreto">A lista ficou incompleta. Pode refazer a prova quando quiser.</p>`;
+  if(completa && c.id === ESCADA + "-5V") html += `<p>${esc(c.fecha || "")}</p>`;
+  fim(html);
+}
+/* ---------- cela livre ---------- */
+function celaLivre(){
+  pararRun();
+  F = novoF({nome:"Cela livre", cela:"dur", tempo:null, notaRot:"O que você estudou (opcional)", assunto:true, voltas:[1, 3, 7]},
+    [{t:"material"}, {t:"cela"}, {t:"anotar"}], {kicker:"Cela livre", livre:true});
+  abrirF();
+}
+function livreFim(){
+  const agora = new Date().toISOString(), as = F.assunto || null;
+  if(F.d.faltou) S.caderno.unshift({id:novoId(), data:agora, tipo:"faltou", assunto:as, texto:F.d.faltou});
+  if(F.d.nota) S.caderno.unshift({id:novoId(), data:agora, tipo:"nota", assunto:as, texto:F.d.nota});
+  for(const d of F.d.voltas) marcarVolta(+d, {carta:null, assunto:as});
+  S.sessoes++; save();
+  fim(`<h1 class="tit" style="margin-top:30px">Feito.</h1><p class="passo" style="margin-top:0">${F.d.nota || F.d.faltou ? "Anotado no Caderno." : "Sessão contada."}</p>${F.d.voltas.size ? `<p class="discreto">Volta marcada para ${[...F.d.voltas].sort((a, b) => a - b).map(d => voltaTxt(+d)).join(" e ")}.</p>` : ""}${pausaOferta()}`);
+}
+
+/* ---------- cronômetro (o fim é calculado pela hora, não por contagem) ---------- */
+let RUN = null, SOME = null;
+function rodar(seg, op = {}){
+  ac(); acender(); pararRun();
+  RUN = {fim:Date.now() + seg * 1000 / VEL, op};
+  RUN.timer = setInterval(tick, 250);
+  const b = $("#runBts"); if(b) b.innerHTML = `<button class="bt sec" onclick="event.stopPropagation();pararRun(true)">Parar</button>`;
+  if(op.cela) esconderTempo();
+  tick();
+}
+function esconderTempo(){ clearTimeout(SOME); SOME = setTimeout(() => { const n = $("#runNum"); if(n && RUN && RUN.op.cela) n.classList.add("some"); }, 10000); }
+function mostrarTempo(){ const n = $("#runNum"); if(n && RUN && RUN.op.cela){ n.classList.remove("some"); esconderTempo(); } }
+function tick(){
+  if(!RUN) return;
+  const el = $("#runNum"), r = Math.max(0, RUN.fim - Date.now());
+  if(el) el.textContent = fmt(Math.ceil(r / 1000 * VEL));
+  if(r <= 0) fimRun();
+}
+function fimRun(){
+  const op = RUN.op, fimEm = RUN.fim, atrasado = Date.now() - fimEm > 5000; clearInterval(RUN.timer); RUN = null; clearTimeout(SOME);
+  if(op.suave) sinoSuave(); else sino();
+  const n = $("#runNum"); if(n){ n.classList.remove("some"); n.textContent = "0:00"; }
+  if($("#runSub")) $("#runSub").textContent = atrasado ? `A cela terminou às ${horaBr(fimEm)}.` : "";
+  if($("#runBts")) $("#runBts").innerHTML = `<p style="margin:6px 0 0">${op.cela ? "Fim da cela." : "Tempo."}</p>${op.cela ? `<button class="bt" onclick="event.stopPropagation();pausaDentro()">Pausa de ${S.ajustes.pausa} min</button>` : ""}`;
+  if(op.fim) op.fim();
+}
+function pausaDentro(){ if(!F || F.telas[F.i].t !== "cela") return; F.telas.splice(F.i + 1, 0, {t:"pausa", min:S.ajustes.pausa}); F.i++; desenharFlow(); }
+function pararRun(redesenhar){ clearTimeout(SOME); if(RUN){ clearInterval(RUN.timer); RUN = null; } if(window.speechSynthesis) try{ speechSynthesis.cancel(); }catch(e){} if(redesenhar && F) desenharFlow(); }
+
+/* ================= TRAVEI ================= */
+function travei(){
+  const op = e => {
+    if(e.cela) return `<button class="bt sec" onclick="fFechar();traveiCela('${e.id}')">Começar ${e.cela} min</button>`;
+    if(e.recordar) return `<button class="bt sec" onclick="fFechar();traveiRecordar('${e.id}')">Lembrar sem olhar, ${e.recordar} min</button>`;
+    if(e.pausa) return `<button class="bt sec" onclick="fFechar();traveiPausa('${e.id}')">Pausa de ${e.pausa} min</button>`;
+    return `<button class="bt sec" onclick="fFechar()">${F ? "Voltar à carta" : "Entendi"}</button>`;
+  };
+  fFicha({c:"var(--e-tv)", icone:ICO.tv, kicker:"Travei", titulo:DADOS.traveiFrase || "Escolha uma saída.", classeFechar:"bt sec",
+    corpo:DADOS.travei.map(e => `<div class="ff-nota"><b>${esc(e.nome)}</b>${esc(e.fala || e.txt)}<div style="margin-top:6px">${op(e)}</div></div>`).join("") +
+      `<p class="discreto peq" style="margin-top:12px">Se a angústia estiver pesando mais que o estudo: <button class="lnk peq" onclick="irAjuda()">Ajuda</button></p>`});
+}
+function irAjuda(){ fFechar(); if(F){ pararRun(); apagar(); mostrarFlow(false); F = null; } irAba("ajuda"); }
+function traveiCela(id){
+  const e = TV[id]; pararRun();
+  F = novoF({nome:e.nome, cela:e.cela, notaRot:"Uma linha (opcional)", voltas:[1]}, [{t:"cela"}, {t:"anotar"}], {kicker:"Travei · " + e.nome, livre:true, semTravei:true});
+  abrirF();
+}
+function traveiRecordar(id){
+  const e = TV[id]; pararRun();
+  F = novoF({nome:e.nome, notaRot:"Uma linha (opcional)", voltas:[1]}, [{t:"recordar", min:e.recordar, titulo:e.nome}, {t:"faltou"}, {t:"anotar"}], {kicker:"Travei · " + e.nome, livre:true, semTravei:true});
+  if(e.volta) F.d.voltas.add(String(e.volta));
+  abrirF();
+}
+function traveiPausa(id){
+  const e = TV[id]; pararRun();
+  F = novoF({nome:e.nome}, [{t:"pausa", min:e.pausa, ultima:true}, {t:"fim", html:`<h1 class="tit" style="margin-top:30px">Pausa feita.</h1><p class="passo" style="margin-top:0">E agora?</p>
+    <button class="bt" onclick="fecharFlow();celaLivre()">Mais uma cela curta</button><button class="bt sec" onclick="porHoje()">Por hoje, chega</button>`}], {kicker:"Travei · " + e.nome, semTravei:true});
+  abrirF();
+}
+function porHoje(){
+  marcarVolta(1, {carta:null, assunto:S.assuntoAtual}); S.sessoes++; save();
+  fecharFlow(); toast("Por hoje, chega. Amanhã o Pátio lembra de voltar ao assunto.");
+}
+
+/* ================= PRIMEIRA ABERTURA ================= */
+function boasVindas(){
+  fFicha({c:"var(--e-porta)", icone:ICO.porta, kicker:"Bem-vindo", titulo:"O Claustro", classeFechar:"bt sec",
+    corpo:`<p>Um claustro de estudo, laico, aberto aos poucos. A primeira galeria acesa é a do <b>Estudo</b>: aprender a estudar.</p>
+      <p>O trabalho é no papel e no seu material. O celular diz o que fazer, marca o tempo e guarda uma linha no Caderno. Sem pontos e sem medalhas. Tudo fica só neste aparelho.</p>
+      <div class="ff-nota"><b>O material</b>· Caderno e lápis<br>· Uma caneta de outra cor<br>· Cartões de papel (fichas, ou sulfite cortado em 4)<br>· Uma caixa com divisórias (uma caixa de sapato serve)<br>· Algo que você queira estudar de verdade</div>
+      <p class="discreto peq">A Porta tem sete primeiras lições. Com cinco, as escadas abrem.</p>`,
+    botoes:`<button class="bt sec" onclick="S.boas=true;save();fFechar();render()">Vou juntar o material</button><button class="bt" onclick="S.boas=true;save();fFechar();abrirCarta('PL1')">Entrar</button>`});
+}
+
+/* ================= INÍCIO ================= */
+fNotiIniciar({lista:NOTICIAS, chave:"claustro-noticias", app:"Claustro", artigo:"no", jaUsava:localStorage.getItem(KEY) != null});
+render();
+if(!S.boas) setTimeout(boasVindas, 300);
+if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+document.addEventListener("visibilitychange", () => { if(document.hidden) return; if(F){ acender(); if(RUN) tick(); } else render(); });
+</script>
+</body>
+</html>
