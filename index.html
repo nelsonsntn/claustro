@@ -76,6 +76,19 @@ textarea{min-height:84px;resize:vertical}
 .mat{margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .contador{font-size:13px;color:var(--suave);text-align:right;margin-top:16px}
 .travei{display:inline-flex;gap:8px;align-items:center;border:1px dashed var(--suave);border-radius:999px;padding:7px 14px;background:none;color:var(--tinta);font:inherit;cursor:pointer;margin:0 8px 8px 0}
+
+/* Ferramentas */
+.f-cab .f-cfg.f-ferr{right:50px;display:flex;align-items:center;justify-content:center}
+.f-cab.dois h1,.f-cab.dois p{padding-right:102px}
+.ferr{scroll-margin-top:10px}
+.ferr label{display:block;font-weight:600;margin:10px 0 2px}
+.centro-bts{text-align:center}
+.met-lin{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.rel-f{font-family:var(--f-serif);font-size:3.4em;font-weight:600;text-align:center;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums;color:var(--f-ink)}
+.relogio-box.troca .rel-f{color:var(--f-muted)}
+.ouvir{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px 0 0}
+.ouvir audio{width:100%}
+.conf-perg{font-family:var(--f-serif);font-size:1.3em;line-height:1.35;margin:12px 0;padding:12px 14px;border-left:3px solid var(--f-acento);background:var(--f-bg);border-radius:0 12px 12px 0}
 .travei svg{width:18px;height:18px}
 .assunto-chip{display:inline-block;border:1px solid var(--linha);border-radius:999px;padding:2px 10px;font-size:.86em;background:var(--papel);color:var(--tinta);cursor:pointer;font-family:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -419,6 +432,11 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-02-ferr", titulo:"Uma caixa de ferramentas", itens:[
+    "No alto, ao lado da engrenagem, há agora uma caixa de ferramentas para usar fora das cartas.",
+    "Sessão de celas: duas a quatro celas seguidas, com sino e pausa entre elas, para um estudo longo.",
+    "Recitar: diga de cor o que estudou, com tempo marcado, e ouça a própria voz. A gravação some ao sair da tela.",
+    "Conferir: uma pergunta para se testar sobre qualquer assunto, sem olhar o material."]},
   {id:"2026-12-02", titulo:"O Claustro abre, com a galeria do Estudo", itens:[
     "Primeira versão do Claustro, o app das artes liberais. A primeira galeria acesa é a do Estudo: aprender a estudar.",
     "A Porta \"Primeiras lições\" tem sete cartas, uma para cada escada. Com cinco, as escadas abrem.",
@@ -626,7 +644,8 @@ function jaSei(e, n){
 let ABA = "patio";
 const ABAS = [["patio","Pátio"],["galerias","Galerias"],["caderno","Caderno"],["estante","Estante"]];
 function topoHTML(){
-  return `<div class="f-cab"><h1>Claustro</h1><p>Galeria do Estudo · artes liberais</p>
+  return `<div class="f-cab dois"><h1>Claustro</h1><p>Galeria do Estudo · artes liberais</p>
+    <button class="f-cfg f-ferr" aria-label="Ferramentas" title="Ferramentas"${ABA === "ferramentas" ? ' aria-current="page"' : ""} onclick="irAba('ferramentas')">${ICO_FERR}</button>
     <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA === "ajustes" ? ' aria-current="page"' : ""} onclick="irAba('ajustes')">⚙</button></div>
     <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${ABA === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
 }
@@ -638,10 +657,157 @@ function aplicarAjustes(){
 function render(){
   aplicarAjustes();
   $("#topo").innerHTML = topoHTML();
-  $("#main").innerHTML = ({patio:telaPatio, galerias:telaGalerias, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, ajuda:telaAjuda})[ABA]();
+  $("#main").innerHTML = ({patio:telaPatio, galerias:telaGalerias, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, ajuda:telaAjuda, ferramentas:telaFerramentas})[ABA]();
   fNotiMarca();
 }
-function irAba(k){ ABA = k; render(); window.scrollTo(0, 0); }
+function irAba(k){ if(ABA === "ferramentas" && k !== "ferramentas") ferrParar(); ABA = k; render(); window.scrollTo(0, 0); }
+
+/* ================= FERRAMENTAS (fora das cartas; só as preferências ficam guardadas) ================= */
+const FERR_PADRAO = {celas:3, celaMin:30, recMin:1};
+function FA(){ const f = S.ajustes.ferr = S.ajustes.ferr || {}; for(const k in FERR_PADRAO) if(!(k in f)) f[k] = FERR_PADRAO[k]; return f; }
+const FERR = [["ferrSessao","Sessão de celas"],["ferrRecitar","Recitar"],["ferrConferir","Conferir"]];
+const ICO_FERR = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h18v10H3z"/><path d="M9 9V6.3h6V9"/><path d="M3 13.2h18"/><path d="M10.4 12v2.6h3.2V12"/></g></svg>';
+function irFerr(sec){ ABA = "ferramentas"; render(); const el = document.getElementById(sec); el ? el.scrollIntoView({block:"start"}) : window.scrollTo(0, 0); }
+function ferrSet(k, v){ FA()[k] = v; save(); render(); }
+function ferrParar(){ ftParar(); recParar(true); apagar(); }
+
+/* sessão de celas: várias celas seguidas, com a pausa dos ajustes entre elas */
+let FT = null;
+function ftComecar(){
+  ftParar(); const F = FA(), segs = [];
+  for(let i = 0; i < F.celas; i++){
+    if(i) segs.push({seg:S.ajustes.pausa * 60, pausa:true, rot:`Pausa · depois, cela ${i + 1} de ${F.celas}`});
+    segs.push({seg:F.celaMin * 60, rot:`Cela ${i + 1} de ${F.celas} · ${F.celaMin} min`});
+  }
+  if(!S.ajustes.som) toast("O sino está desligado nos ajustes: só o relógio vai avisar.");
+  ac(); FT = {segs, i:0, fim:0, resta:0, pausado:false, timer:null};
+  ftSeg(0, true); FT.timer = setInterval(ftTick, 250); acender(); render();
+}
+function ftSeg(i, primeira){
+  const s = FT.segs[i]; FT.i = i; FT.resta = s.seg; FT.fim = Date.now() + s.seg * 1000 / VEL;
+  if(!primeira){ s.pausa ? sinoSuave() : sino(); falar(s.pausa ? "Pausa. Levante, olhe longe, beba água." : "De volta à cela."); }
+  ftVer();
+}
+function ftTick(){
+  if(!FT || FT.pausado) return;
+  const r = (FT.fim - Date.now()) * VEL / 1000;
+  if(r <= 0){ FT.i + 1 < FT.segs.length ? ftSeg(FT.i + 1) : ftFim(); return; }
+  FT.resta = r; ftVer();
+}
+function ftVer(){
+  if(!FT) return; const s = FT.segs[FT.i];
+  const r = document.getElementById("ftRel"); if(r) r.textContent = fmt(Math.ceil(FT.resta));
+  const o = document.getElementById("ftRot"); if(o) o.textContent = s.rot + (s.pausa ? " · levante, olhe longe, beba água" : "");
+  const b = document.getElementById("ftBox"); if(b) b.classList.toggle("troca", !!s.pausa);
+}
+function ftFim(){
+  ftParar(); sino(); falar("Fim da sessão."); S.sessoes++; save(); apagar();
+  if(ABA === "ferramentas") render(); toast("Fim da sessão. Bom estudo.");
+}
+function ftParar(){ if(FT){ clearInterval(FT.timer); FT = null; } }
+function ftPausa(){
+  if(!FT) return;
+  if(FT.pausado){ FT.fim = Date.now() + FT.resta * 1000 / VEL; FT.pausado = false; }
+  else { FT.resta = Math.max(0, (FT.fim - Date.now()) * VEL / 1000); FT.pausado = true; }
+  render();
+}
+function ftPular(){ if(!FT) return; FT.pausado = false; FT.i + 1 < FT.segs.length ? ftSeg(FT.i + 1) : ftFim(); render(); }
+function ftPararBt(){ ftParar(); apagar(); render(); }
+function ferrSessaoHTML(){
+  const F = FA();
+  let h = `<section class="cartao ferr" id="ferrSessao"><div class="etq">Sessão de celas · para um estudo longo</div>`;
+  if(FT){
+    const s = FT.segs[FT.i];
+    return h + `<div class="relogio-box${s.pausa ? " troca" : ""}" id="ftBox"><div class="rel-f" id="ftRel" aria-live="off">${fmt(Math.ceil(FT.resta))}</div>
+      <p class="discreto" id="ftRot" style="text-align:center;margin:0 0 10px">${s.rot + (s.pausa ? " · levante, olhe longe, beba água" : "")}</p></div>
+      <div class="centro-bts"><button class="bt" onclick="ftPausa()">${FT.pausado ? "Continuar" : "Pausar"}</button><button class="bt sec" onclick="ftPular()">Pular</button><button class="bt sec" onclick="ftPararBt()">Parar</button></div>
+      <p class="discreto peq">Anote no Caderno o que estudou quando a sessão acabar.</p></section>`;
+  }
+  const tot = F.celas * F.celaMin + (F.celas - 1) * S.ajustes.pausa;
+  h += `<p class="peq" style="margin:0 0 6px">Celas seguidas, com um sino em cada troca e a pausa de ${S.ajustes.pausa} min entre elas (a pausa se ajusta no ⚙). Para uma cela só, com material e anotação, use a Cela livre do Pátio.</p>
+    <label>Quantas celas</label><div class="chips">${[2,3,4].map(n => `<button class="chip ${F.celas === n ? "on" : ""}" onclick="ferrSet('celas',${n})">${n}</button>`).join("")}</div>
+    <label>Cada cela</label><div class="chips">${[25,30,45,50].map(n => `<button class="chip ${F.celaMin === n ? "on" : ""}" onclick="ferrSet('celaMin',${n})">${n} min</button>`).join("")}</div>
+    <p class="discreto peq">${F.celas} × ${F.celaMin} min, com ${F.celas - 1} ${F.celas - 1 === 1 ? "pausa" : "pausas"}: ${Math.floor(tot / 60) ? `${Math.floor(tot / 60)} h ` : ""}${tot % 60 ? `${tot % 60} min` : ""} no todo</p>
+    <button class="bt grande" onclick="ftComecar()">Começar a sessão</button>`;
+  return h + `</section>`;
+}
+
+/* recitar: dizer de cor, com tempo, e ouvir a própria voz. A gravação fica só nesta tela. */
+let REC = null, OUVIR = null;
+async function recComecar(){
+  if(!navigator.mediaDevices || !window.MediaRecorder){ toast("Este navegador não grava áudio."); return; }
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ toast("Sem acesso ao microfone. Dá para recitar mesmo assim, só com o relógio."); recSemGravar(); return; }
+  recSoltar();
+  const mr = new MediaRecorder(stream), partes = [];
+  mr.ondataavailable = e => { if(e.data.size) partes.push(e.data); };
+  const r = REC = {mr, ini:Date.now(), timer:setInterval(recTick, 250), lim:FA().recMin * 60};
+  mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); if(r.descartar) return; OUVIR = URL.createObjectURL(new Blob(partes, {type:mr.mimeType || "audio/webm"})); if(ABA === "ferramentas") render(); };
+  mr.start(); ac(); sinoSuave(); acender(); render();
+}
+function recSemGravar(){ recSoltar(); REC = {mr:null, ini:Date.now(), timer:setInterval(recTick, 250), lim:FA().recMin * 60}; ac(); sinoSuave(); acender(); render(); }
+function recTick(){
+  if(!REC) return; const t = (Date.now() - REC.ini) * VEL / 1000;
+  const el = document.getElementById("recRel"); if(el) el.textContent = fmt(Math.floor(t));
+  if(REC.lim && t >= REC.lim){ sino(); recParar(false); }
+}
+function recParar(descartar){
+  if(!REC) return; const r = REC; clearInterval(r.timer); r.descartar = descartar;
+  if(r.mr && r.mr.state !== "inactive") r.mr.stop();
+  REC = null; apagar();
+  if(descartar) recSoltar(); else if(ABA === "ferramentas") render();
+}
+function recSoltar(){ if(OUVIR){ URL.revokeObjectURL(OUVIR); OUVIR = null; } }
+function recApagar(){ recSoltar(); render(); }
+function ferrRecitarHTML(){
+  const F = FA();
+  let h = `<section class="cartao ferr" id="ferrRecitar"><div class="etq">Recitar · Lembrar, explicar</div>`;
+  if(REC){
+    return h + `<div class="relogio-box"><div class="rel-f" id="recRel">0:00</div>
+      <p class="discreto" style="text-align:center;margin:0 0 10px">${REC.mr ? "Gravando. Diga de cor, do seu jeito." : "Sem gravar. Diga de cor, do seu jeito."}${REC.lim ? ` O sino toca em ${F.recMin} min.` : ""}</p></div>
+      <div class="centro-bts"><button class="bt" onclick="recParar(false)">Terminei</button></div></section>`;
+  }
+  h += `<p class="peq" style="margin:0 0 6px">Feche o livro e diga em voz alta o que estudou, como se explicasse a alguém. Depois ouça: o que ficou de fora? Onde você hesitou?</p>
+    <label>Tempo</label><div class="chips">${[[1,"1 min"],[2,"2 min"],[3,"3 min"],[0,"sem limite"]].map(([n, t]) => `<button class="chip ${F.recMin === n ? "on" : ""}" onclick="ferrSet('recMin',${n})">${t}</button>`).join("")}</div>
+    <button class="bt grande" onclick="recComecar()">${OUVIR ? "Recitar de novo" : "Começar a recitar"}</button>`;
+  if(OUVIR) h += `<div class="ouvir"><audio controls src="${OUVIR}"></audio><button class="lnk peq" onclick="recApagar()">apagar a gravação</button></div>
+    <p class="peq" style="margin:6px 0 0">Ao ouvir, confira: entendi? guardei? sei dizer do meu jeito?</p>`;
+  h += `<p class="discreto peq">A gravação fica só nesta tela, no aparelho, e some quando você sai dela. Nada é enviado nem guardado.</p>`;
+  return h + `</section>`;
+}
+
+/* conferir: perguntas para se testar sobre qualquer assunto, sem olhar o material */
+const CONFERIR = [
+  "Diga em uma frase do que se trata.",
+  "Quais são as três ideias principais? Diga na ordem.",
+  "Dê um exemplo que não estava no material.",
+  "Explique para uma criança de dez anos.",
+  "Que pergunta isto responde?",
+  "Onde isto se liga com algo que você já sabia?",
+  "Qual é a parte que você ainda não entende bem?",
+  "Se tivesse de ensinar amanhã, por onde começaria?",
+  "Desenhe de memória um esquema e depois compare com o material.",
+  "O que alguém que discorda diria? E o que você responderia?",
+  "Qual palavra nova você aprendeu? Defina sem olhar.",
+  "Escreva a pergunta de prova mais difícil que conseguir, e responda."
+];
+let CONF = null;
+function conferirSortear(){ let i; do{ i = Math.floor(Math.random() * CONFERIR.length); } while(CONFERIR.length > 1 && i === CONF); CONF = i; render(); }
+function ferrConferirHTML(){
+  return `<section class="cartao ferr" id="ferrConferir"><div class="etq">Conferir · uma pergunta para se testar</div>
+    <p class="peq" style="margin:0 0 6px">Feche o material antes de tirar a pergunta. Responda de cabeça, em voz alta ou no papel, e só depois abra para conferir.</p>
+    ${CONF === null ? "" : `<p class="conf-perg" aria-live="polite">${esc(CONFERIR[CONF])}</p>`}
+    <button class="bt${CONF === null ? " grande" : " sec"}" onclick="conferirSortear()">${CONF === null ? "Tirar uma pergunta" : "Outra pergunta"}</button></section>`;
+}
+
+function telaFerramentas(){
+  let h = `<div class="f-dia"><h2>Ferramentas</h2><span>fora das cartas, quando quiser</span></div>`;
+  h += `<div class="chips" role="group" aria-label="Ir para">${FERR.map(([id, n]) => `<button class="chip" onclick="irFerr('${id}')">${n}</button>`).join("")}</div>`;
+  h += ferrSessaoHTML() + ferrRecitarHTML() + ferrConferirHTML();
+  h += `<p class="discreto peq">O microfone só abre quando você toca em recitar e fecha quando termina. Ao sair desta tela, os relógios param e a gravação some.</p>`;
+  return h;
+}
 
 /* ================= PÁTIO ================= */
 function telaPatio(){
@@ -656,6 +822,7 @@ function telaPatio(){
       <button class="bt grande" onclick="abrirCarta('${c.id}')">Começar</button>
       <button class="lnk" onclick="irAba('galerias')">escolher outra</button></div></div></div>`;
   h += `<p><button class="travei" onclick="celaLivre()">${fSvg(ICO.cela)} Cela livre</button><button class="travei" onclick="travei()">${fSvg(ICO.tv)} Travei</button></p>`;
+  h += `<p class="discreto peq">Ferramentas: ${[["ferrSessao","sessão de celas"],["ferrRecitar","recitar"],["ferrConferir","conferir"]].map(([id, n]) => `<button class="lnk peq" onclick="irFerr('${id}')">${n}</button>`).join(" · ")}</p>`;
   if(!portaOk()) h += `<p class="discreto peq">Porta: ${portaFeitas()} de 7. As escadas abrem com ${GAL.portaAbreCom}.</p>`;
   const fut = voltasFuturas();
   if(fut.length){ const v = fut[0];
