@@ -75,6 +75,9 @@ textarea{min-height:84px;resize:vertical}
 .durs .chip{flex:1;text-align:center;padding:8px 4px}
 .mat{margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .contador{font-size:13px;color:var(--suave);text-align:right;margin-top:16px}
+.cartao.mais-dia{display:block;width:100%;text-align:left;border-style:dashed;margin:18px 0 12px;cursor:pointer;font:inherit;color:inherit}
+.cartao.mais-dia b,.cartao.link-mais b{display:block;font-size:1.05em}
+.cartao.link-mais{cursor:pointer}
 .travei{display:inline-flex;gap:8px;align-items:center;border:1px dashed var(--suave);border-radius:999px;padding:7px 14px;background:none;color:var(--tinta);font:inherit;cursor:pointer;margin:0 8px 8px 0}
 
 /* Ferramentas */
@@ -655,6 +658,10 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-03-enxuta", titulo:"Pátio mais limpo", itens:[
+    "O Pátio mostra só o que é do dia: o poço, a cela de hoje e as próximas voltas.",
+    "No fim dele, “＋ Acrescentar ao dia” reúne o resto: outra carta, os assuntos, as ferramentas e a Estante."
+  ]},
   {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
     "Os apps da família ganharam casa própria. Agora o Claustro fica em clarejo.com.br/claustro, e o endereço antigo continua funcionando: ele traz você para cá.",
     "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
@@ -880,7 +887,7 @@ function topoHTML(){
   return `<div class="f-cab dois"><h1>Claustro</h1><p>Galeria do Estudo · artes liberais</p>
     <button class="f-cfg f-ferr" aria-label="Ferramentas" title="Ferramentas"${ABA === "ferramentas" ? ' aria-current="page"' : ""} onclick="irAba('ferramentas')">${ICO_FERR}</button>
     <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA === "ajustes" ? ' aria-current="page"' : ""} onclick="irAba('ajustes')">⚙</button></div>
-    <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${ABA === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
+    <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${(ABA === "mais" ? "patio" : ABA) === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
 }
 function aplicarAjustes(){
   if(S.ajustes.tema === "auto") document.documentElement.removeAttribute("data-theme");
@@ -890,7 +897,7 @@ function aplicarAjustes(){
 function render(){
   aplicarAjustes();
   $("#topo").innerHTML = topoHTML();
-  $("#main").innerHTML = ({patio:telaPatio, galerias:telaGalerias, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, ajuda:telaAjuda, ferramentas:telaFerramentas})[ABA]();
+  $("#main").innerHTML = ({patio:telaPatio, galerias:telaGalerias, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, ajuda:telaAjuda, mais:telaMais, ferramentas:telaFerramentas})[ABA]();
   fNotiMarca();
 }
 function irAba(k){ if(ABA === "ferramentas" && k !== "ferramentas") ferrParar(); ABA = k; render(); window.scrollTo(0, 0); }
@@ -1055,13 +1062,23 @@ function telaPatio(){
       <button class="bt grande" onclick="abrirCarta('${c.id}')">Começar</button>
       <button class="lnk" onclick="irAba('galerias')">escolher outra</button></div></div></div>`;
   h += `<p><button class="travei" onclick="celaLivre()">${fSvg(ICO.cela)} Cela livre</button><button class="travei" onclick="travei()">${fSvg(ICO.tv)} Travei</button></p>`;
-  h += `<p class="discreto peq">Ferramentas: ${[["ferrSessao","sessão de celas"],["ferrRecitar","recitar"],["ferrConferir","conferir"]].map(([id, n]) => `<button class="lnk peq" onclick="irFerr('${id}')">${n}</button>`).join(" · ")}</p>`;
   if(!portaOk()) h += `<p class="discreto peq">Porta: ${portaFeitas()} de 7. As escadas abrem com ${GAL.portaAbreCom}.</p>`;
   const fut = voltasFuturas();
   if(fut.length){ const v = fut[0];
     h += `<p class="discreto peq">Próxima volta: ${esc(rotuloVolta(v))}, ${v.dias < 1 ? "às " + horaBr(v.quando) : new Date(v.quando).toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"short"})}.</p>`; }
+  h += `<button class="cartao mais-dia" onclick="irAba('mais')"><b>＋ Acrescentar ao dia</b><span class="discreto peq">outra carta, os assuntos, as ferramentas, a Estante</span></button>`;
   h += `<p class="contador">${S.sessoes} ${S.sessoes === 1 ? "sessão" : "sessões"}</p>`;
   return h;
+}
+/* Acrescentar ao dia: o que não é do dia sai do Pátio e fica aqui */
+function telaMais(){
+  return `<button class="lnk" onclick="irAba('patio')">← Pátio</button>
+    <div class="f-dia"><h2>Acrescentar ao dia</h2></div>
+    <p class="discreto">A cela de hoje já basta. Isto é para quando quiser mais.</p>
+    <div class="cartao link-mais" onclick="irAba('galerias')"><b>Outra carta</b><span class="discreto peq">As galerias, a Porta e as escadas</span></div>
+    <div class="cartao link-mais" onclick="escolherAssunto()"><b>Os assuntos</b><span class="discreto peq">O que você está estudando agora (até 3)</span></div>
+    <div class="cartao"><b>Ferramentas</b><p class="discreto peq" style="margin:2px 0 6px">Fora das cartas, quando quiser</p>${[["ferrSessao","Sessão de celas"],["ferrRecitar","Recitar"],["ferrConferir","Conferir"]].map(([id, n]) => `<button class="bt sec" onclick="irFerr('${id}')">${n}</button>`).join(" ")}</div>
+    <div class="cartao link-mais" onclick="irAba('estante')"><b>A Estante</b><span class="discreto peq">Os textos de quem estudou antes</span></div>`;
 }
 function rotuloVolta(v){
   const c = v.carta && cartaPorId(v.carta), a = v.assunto ? assuntoNome(v.assunto) : "";
