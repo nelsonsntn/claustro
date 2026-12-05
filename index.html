@@ -709,6 +709,9 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-05-largo", titulo:"Direto pelo Largo", itens:[
+    "Os caminhos do “Como está hoje?”, no Largo, agora abrem este app direto na prática certa, sem precisar procurar."
+  ]},
   {id:"2026-12-05-scriptorium", titulo:"O Scriptorium está completo", itens:[
     "O Scriptorium ganhou três escadas, que abrem junto com Cadernos: Encadernação, Ferramentas e Caligrafia. São 60 cartas novas.",
     "Encadernação: da costura japonesa de quatro furos à capa dura sobre fitas, com o mostruário de capas de Cassiodoro e a costura copta. A prova final é encadernar o florilégio com alguém.",
@@ -2303,7 +2306,11 @@ function boasVindas(){
 /* ================= INÍCIO ================= */
 fNotiIniciar({lista:NOTICIAS, chave:"claustro-noticias", app:"Claustro", artigo:"no", jaUsava:localStorage.getItem(KEY) != null});
 render();
+/* ?abrir=cela (vindo do Largo): abre a ficha da cela de hoje. Id desconhecido: abre normalmente. */
+function pedidoAbrir(){ try{ const u = new URL(location.href), a = u.searchParams.get("abrir"); if(!a) return null; u.searchParams.delete("abrir"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); return a; }catch(e){ return null; } }
+const ABRIR_PEDIDO = pedidoAbrir();
 if(!S.boas) setTimeout(boasVindas, 300);
+else if(ABRIR_PEDIDO === "cela"){ const sg = sugestao(); if(sg && sg.id) fichaCarta(sg.id); }
 if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 document.addEventListener("visibilitychange", () => { if(document.hidden) return; if(F){ acender(); if(RUN) tick(); } else render(); });
 </script>
